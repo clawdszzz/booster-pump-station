@@ -1,0 +1,669 @@
+﻿{
+    S7_Optimized := "TRUE";
+    S7_Language := "LAD";
+    S7_BlockTitle := "MLC_4Tj";
+}
+FUNCTION_BLOCK "FB_PumpVFD"
+    VAR_INPUT 
+        Mode : Int;
+        AutoRun : Bool;
+        AutoSpeed : Real;
+        ManSpeed : Real;
+        "Interlock" : Bool;
+        LocalStop : Bool;
+        Reset : Bool;
+        BreakerOk : Bool;
+        VfdCommOk : Bool;
+        ZSW1 : Word;
+        NIST : Int;
+    END_VAR
+    VAR_OUTPUT 
+        STW1 : Word;
+        NSOLL : Int;
+    END_VAR
+    VAR_IN_OUT 
+        ManStart : Bool;
+        ManStop : Bool;
+        ServiceReset : Bool;
+        Pump : _.UDT_PumpVFD;
+    END_VAR
+    VAR 
+        InService : Bool;
+        VfdFault : Bool;
+        AckActive : Bool;
+        ManRun : Bool;
+        SecTick : Bool;
+    END_VAR
+    VAR RETAIN
+        RunSecTotal : DInt;
+        RunSecService : DInt;
+    END_VAR
+    VAR 
+        {
+             InstructionName := "TP_TIME";
+             LibVersion := "1.0"
+        }
+        tpAck : TP_TIME;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonComm : TON_TIME;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonStart : TON_TIME;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonDev : TON_TIME;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonSec : TON_TIME;
+    END_VAR
+    VAR_TEMP 
+        tempNorm : Real;
+        tempDev : Real;
+        tempMan : Real;
+        tempRaw : Real;
+        tempLim : Real;
+        tempNsoll : Real;
+        tempStw : Word;
+    END_VAR
+    VAR CONSTANT 
+        StwStop : Word := 16#047E;
+        StwRun : Word := 16#047F;
+        StwAck : Word := 16#04FE;
+        SpeedFull : Int := 16384;
+        SpeedScale : Real := 163.84;
+        TickTime : Time := T#1s;
+        SecPerHour : DInt := 3600;
+    END_VAR
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4xr";
+      S7_NetworkComment := "MLC_57C"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Eq{ SrcType := Int }(
+                IN1 := #Mode, 
+                IN2 := 1
+            )
+            Coil( #Pump.ModeAuto )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3xK";
+      S7_NetworkComment := "MLC_sG"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Eq{ SrcType := Int }(
+                IN1 := #Mode, 
+                IN2 := 2
+            )
+            Coil( #Pump.ModeManual )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_uL";
+      S7_NetworkComment := "MLC_hB"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #Pump.ModeAuto )
+            wire#w1
+            Coil( #InService )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #Pump.ModeManual )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4jB";
+      S7_NetworkComment := "MLC_447"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #ZSW1.%X2 )
+            Coil( #Pump.Running )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #ZSW1.%X3 )
+            Coil( #VfdFault )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #ZSW1.%X6 )
+            Coil( #Pump.Inhibited )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4Bk";
+      S7_NetworkComment := "MLC_i6"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Normalize{
+                SrcType := Int; 
+                DestType := Real; 
+                DisableENO := TRUE
+            }(
+                MIN := 0, 
+                VALUE := #NIST, 
+                MAX := #SpeedFull, 
+                OUT => #tempNorm
+            )
+            Scale_X{
+                SrcType := Real; 
+                DestType := Real; 
+                DisableENO := TRUE
+            }(
+                MIN := 0.0, 
+                VALUE := #tempNorm, 
+                MAX := 100.0, 
+                OUT => #Pump.SpeedAct
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3Nj";
+      S7_NetworkComment := "MLC_3cc"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #Reset )
+            Contact( #VfdFault )
+            #tpAck.TP{ time_type := Time }(
+                PT := "DB_Param".AckPulse, 
+                ET =>  
+            )
+            Coil( #AckActive )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_46h";
+      S7_NetworkComment := "MLC_4nH"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #InService )
+            Contact( #VfdFault )
+            S_SR(
+                Top := #Pump.FltVfd, 
+                R1 := wire#w2
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            I_Contact( #VfdFault )
+            wire#w1
+            Contact( #Reset )
+        END_RUNG wire#w2
+        RUNG wire#w1
+            Contact( #AckActive )
+        END_RUNG wire#w2
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3rP";
+      S7_NetworkComment := "MLC_ku"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #InService )
+            I_Contact( #BreakerOk )
+            S_SR(
+                Top := #Pump.FltBreaker, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #Reset )
+            Contact( #BreakerOk )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3Aq";
+      S7_NetworkComment := "MLC_ff"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #InService )
+            Contact( #BreakerOk )
+            I_Contact( #VfdCommOk )
+            #tonComm.TON{ time_type := Time }(
+                PT := "DB_Param".CommTimeout, 
+                ET =>  
+            )
+            S_SR(
+                Top := #Pump.FltComm, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #Reset )
+            Contact( #VfdCommOk )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_Pq";
+      S7_NetworkComment := "MLC_47c"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #Pump.RunCmd )
+            I_Contact( #Pump.Running )
+            #tonStart.TON{ time_type := Time }(
+                PT := "DB_Param".StartTimeout, 
+                ET =>  
+            )
+            S_SR(
+                Top := #Pump.FltStart, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #Reset )
+            I_Contact( #tonStart.Q )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_324";
+      S7_NetworkComment := "MLC_rs"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Sub{
+                Type := AUTO; 
+                DisableENO := TRUE
+            }(
+                IN1 := #Pump.SpeedRef, 
+                IN2 := #Pump.SpeedAct, 
+                OUT => #tempDev
+            )
+            Abs{
+                SrcType := Real; 
+                DisableENO := TRUE
+            }(
+                IN := #tempDev, 
+                OUT => #tempDev
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3BT";
+      S7_NetworkComment := "MLC_4rY"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #Pump.RunCmd )
+            Contact( #Pump.Running )
+            Gt{ SrcType := Real }(
+                IN1 := #tempDev, 
+                IN2 := "DB_Param".SpeedDevMax
+            )
+            #tonDev.TON{ time_type := Time }(
+                PT := "DB_Param".SpeedDevTime, 
+                ET =>  
+            )
+            S_SR(
+                Top := #Pump.FltDev, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #Reset )
+            I_Contact( #tonDev.Q )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_37a";
+      S7_NetworkComment := "MLC_3yA"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #Pump.FltVfd )
+            wire#w1
+            Coil( #Pump.Fault )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #Pump.FltStart )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            Contact( #Pump.FltDev )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            Contact( #Pump.FltBreaker )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            Contact( #Pump.FltComm )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_5AS";
+      S7_NetworkComment := "MLC_4yN"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            I_Contact( #Interlock )
+            I_Contact( #Pump.Fault )
+            Contact( #Pump.ModeAuto )
+            Coil( #Pump.Available )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4FG";
+      S7_NetworkComment := "MLC_QC"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #ManStart )
+            S_SR(
+                Top := #ManRun, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #Interlock )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            I_Contact( #LocalStop )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            Contact( #Pump.Fault )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            I_Contact( #Pump.ModeManual )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            Contact( #ManStop )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_593";
+      S7_NetworkComment := "MLC_WG"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            I_Contact( #Interlock )
+            I_Contact( #Pump.Fault )
+            wire#w1
+            Contact( #Pump.ModeAuto )
+            Contact( #AutoRun )
+            wire#w2
+            Coil( #Pump.RunCmd )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #ManRun )
+        END_RUNG wire#w2
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4RF";
+      S7_NetworkComment := "MLC_4Ph"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            LIMIT{
+                value_type := Real; 
+                DisableENO := TRUE
+            }(
+                MN := "DB_Param".ManSpeedMin, 
+                IN := #ManSpeed, 
+                MX := "DB_Param".ManSpeedMax, 
+                OUT => #tempMan
+            )
+            SEL{ value_type := Real }(
+                G := #Pump.ModeManual, 
+                IN0 := #AutoSpeed, 
+                IN1 := #tempMan, 
+                OUT => #tempRaw
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_ZV";
+      S7_NetworkComment := "MLC_fN"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            LIMIT{
+                value_type := Real; 
+                DisableENO := TRUE
+            }(
+                MN := 0.0, 
+                IN := #tempRaw, 
+                MX := 100.0, 
+                OUT => #tempLim
+            )
+            SEL{ value_type := Real }(
+                G := #Pump.RunCmd, 
+                IN0 := 0.0, 
+                IN1 := #tempLim, 
+                OUT => #Pump.SpeedRef
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3cM";
+      S7_NetworkComment := "MLC_4w6"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Mul{
+                Card := 2; 
+                Type := AUTO; 
+                DisableENO := TRUE
+            }(
+                IN1 := #Pump.SpeedRef, 
+                IN2 := #SpeedScale, 
+                OUT => #tempNsoll
+            )
+            Round{
+                SrcType := Real; 
+                DestType := Int; 
+                DisableENO := TRUE
+            }(
+                IN := #tempNsoll, 
+                OUT => #NSOLL
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4F5";
+      S7_NetworkComment := "MLC_4b5"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            SEL{ value_type := Word }(
+                G := #Pump.RunCmd, 
+                IN0 := #StwStop, 
+                IN1 := #StwRun, 
+                OUT => #tempStw
+            )
+            SEL{ value_type := Word }(
+                G := #AckActive, 
+                IN0 := #tempStw, 
+                IN1 := #StwAck, 
+                OUT => #STW1
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4PD";
+      S7_NetworkComment := "MLC_4yf"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #Pump.Running )
+            I_Contact( #SecTick )
+            #tonSec.TON{ time_type := Time }(
+                PT := #TickTime, 
+                ET =>  
+            )
+            Coil( #SecTick )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_WV";
+      S7_NetworkComment := "MLC_4mw"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #SecTick )
+            Add{
+                Card := 2; 
+                Type := AUTO; 
+                DisableENO := TRUE
+            }(
+                IN1 := #RunSecTotal, 
+                IN2 := 1, 
+                OUT => #RunSecTotal
+            )
+            Add{
+                Card := 2; 
+                Type := AUTO; 
+                DisableENO := TRUE
+            }(
+                IN1 := #RunSecService, 
+                IN2 := 1, 
+                OUT => #RunSecService
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4yr";
+      S7_NetworkComment := "MLC_4CP"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #ServiceReset )
+            Move{
+                Card := 1; 
+                DisableENO := TRUE
+            }(
+                IN := 0, 
+                OUT1 => #RunSecService
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4Ae";
+      S7_NetworkComment := "MLC_3cm"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Div{
+                Type := AUTO; 
+                DisableENO := TRUE
+            }(
+                IN1 := #RunSecTotal, 
+                IN2 := #SecPerHour, 
+                OUT => #Pump.HoursTotal
+            )
+            Div{
+                Type := AUTO; 
+                DisableENO := TRUE
+            }(
+                IN1 := #RunSecService, 
+                IN2 := #SecPerHour, 
+                OUT => #Pump.HoursService
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3bY";
+      S7_NetworkComment := "MLC_4rw"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #ManStart )
+            R_Coil( #ManStart )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #ManStop )
+            R_Coil( #ManStop )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #ServiceReset )
+            R_Coil( #ServiceReset )
+        END_RUNG
+
+    END_NETWORK
+
+END_FUNCTION_BLOCK

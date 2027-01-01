@@ -1,0 +1,16 @@
+no,cause,condition,delay_s,valid_state,pump_duty,pump_standby,pump_manual,station,alarm,latched,reset,fat_test
+1,E-stop ditekan,EStopOk = 0,0,Semua,Stop,Stop,Stop,FAULT,A01,Ya,Manual,T15
+2,Tekanan sangat tinggi,PT-101 >= 5.5 bar,0.5,Semua,Stop,Stop,Stop,FAULT,A12,Ya,Manual,T12
+3,Tekanan sangat rendah,PT-101 <= 2.0 bar,10,"10, 20, 30 setelah PressArm",Stop,Stop,Stop,FAULT,A15,Ya,Manual,T13
+4,Sinyal PT-101 rusak,Raw < -691 atau > 32511,1,Semua,Stop,Stop,Stop,FAULT,A09,Ya,Manual,T14
+5,Sinyal LT-101 rusak,Raw < -691 atau > 32511,1,Semua,Stop,Stop,Stop,FAULT,A10,Ya,Manual,T30
+6,Level sangat rendah (dry run),LT-101 <= 0.3 m,1,Semua,Stop,Stop,Stop,STOPPED,A16,Tidak,Otomatis di atas 0.6 m,T11; T16
+7,Kedua pompa tidak tersedia,Available A = 0 dan B = 0,0,"10, 20, 30",Stop,Stop,-,FAULT,A08,Ya,Manual,T08
+8,VFD fault,ZSW1 bit 3 = 1,0,Semua,Stop; standby ambil alih,Stop,Stop,Duty: TAKEOVER; standby: tetap,A02 / A03,Ya,Manual,T05; T22
+9,Gagal start,Perintah jalan ada dan ZSW1 bit 2 = 0,3,Semua,Stop; standby ambil alih,Stop,Stop,Duty: TAKEOVER; standby: tetap,A04 / A05,Ya,Manual,T06; T29
+10,Deviasi kecepatan,Selisih NSOLL_A dan NIST_A > 10%,8,Semua,Stop; standby ambil alih,Stop,Stop,Duty: TAKEOVER; standby: tetap,A06 / A07,Ya,Manual,T07
+11,Breaker terbuka,BreakerOk = 0,0,Semua,Stop; standby ambil alih,Stop,Stop,Duty: TAKEOVER; standby: tetap,A20 / A21,Ya,Manual,T24
+12,VFD putus komunikasi,VfdCommOk = 0 dan BreakerOk = 1,1,Semua,Stop; standby ambil alih,Stop,Stop,Duty: TAKEOVER; standby: tetap,A22 / A23,Ya,Manual,T25
+13,Duty dipindah dari Auto,Mode duty = 2 atau 3,0,"10, 20, 30",Stop; standby ambil alih,-,-,TAKEOVER,-,Tidak,-,T27
+14,Stop dari HMI,CmdStop = 1,0,"10, 20, 30",Stop,Stop,-,STOPPED,-,Tidak,-,T02
+15,Stop dari panel,LocalStop = 0,0,Semua kecuali 90,Stop,Stop,Stop,STOPPED,-,Tidak,-,T34

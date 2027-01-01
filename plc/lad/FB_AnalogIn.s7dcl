@@ -1,0 +1,250 @@
+﻿{
+    S7_Optimized := "TRUE";
+    S7_Language := "LAD";
+    S7_BlockTitle := "MLC_3NR";
+}
+FUNCTION_BLOCK "FB_AnalogIn"
+    VAR_INPUT 
+        Raw : Int;
+        Range : Real := 10.0;
+        LimHH : Real := 1000000.0;
+        LimH : Real := 1000000.0;
+        LimL : Real := -1000000.0;
+        LimLL : Real := -1000000.0;
+        LimLLReset : Real := -1000000.0;
+        Hyst : Real;
+    END_VAR
+    VAR_IN_OUT 
+        Sig : _.UDT_AnalogIn;
+    END_VAR
+    VAR 
+        InRange : Bool;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonBad : TON_TIME;
+    END_VAR
+    VAR_TEMP 
+        tempNorm : Real;
+        tempScaled : Real;
+        tempHHReset : Real;
+        tempHReset : Real;
+        tempLReset : Real;
+    END_VAR
+    VAR CONSTANT 
+        RawFull : Int := 27648;
+    END_VAR
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4Cd";
+      S7_NetworkComment := "MLC_4iq"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            InRange{ SrcType := Int }(
+                MIN := "DB_Param".RawMin, 
+                IN := #Raw, 
+                MAX := "DB_Param".RawMax
+            )
+            Coil( #InRange )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3WS";
+      S7_NetworkComment := "MLC_56n"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            I_Contact( #InRange )
+            #tonBad.TON{ time_type := Time }(
+                PT := "DB_Param".BadTime, 
+                ET =>  
+            )
+            Coil( #Sig.Bad )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3Dx";
+      S7_NetworkComment := "MLC_53e"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #InRange )
+            Normalize{
+                SrcType := Int; 
+                DestType := Real; 
+                DisableENO := TRUE
+            }(
+                MIN := 0, 
+                VALUE := #Raw, 
+                MAX := #RawFull, 
+                OUT => #tempNorm
+            )
+            Scale_X{
+                SrcType := Real; 
+                DestType := Real; 
+                DisableENO := TRUE
+            }(
+                MIN := 0.0, 
+                VALUE := #tempNorm, 
+                MAX := #Range, 
+                OUT => #tempScaled
+            )
+            LIMIT{
+                value_type := Real; 
+                DisableENO := TRUE
+            }(
+                MN := 0.0, 
+                IN := #tempScaled, 
+                MX := #Range, 
+                OUT => #Sig.Value
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_5AG";
+      S7_NetworkComment := "MLC_Sk"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Sub{
+                Type := AUTO; 
+                DisableENO := TRUE
+            }(
+                IN1 := #LimHH, 
+                IN2 := #Hyst, 
+                OUT => #tempHHReset
+            )
+            Sub{
+                Type := AUTO; 
+                DisableENO := TRUE
+            }(
+                IN1 := #LimH, 
+                IN2 := #Hyst, 
+                OUT => #tempHReset
+            )
+            Add{
+                Card := 2; 
+                Type := AUTO; 
+                DisableENO := TRUE
+            }(
+                IN1 := #LimL, 
+                IN2 := #Hyst, 
+                OUT => #tempLReset
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3AT";
+      S7_NetworkComment := "MLC_37t"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Ge{ SrcType := Real }(
+                IN1 := #Sig.Value, 
+                IN2 := #LimHH
+            )
+            S_SR(
+                Top := #Sig.HH, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Lt{ SrcType := Real }(
+                IN1 := #Sig.Value, 
+                IN2 := #tempHHReset
+            )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3Fq";
+      S7_NetworkComment := "MLC_3ze"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Ge{ SrcType := Real }(
+                IN1 := #Sig.Value, 
+                IN2 := #LimH
+            )
+            S_SR(
+                Top := #Sig.H, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Lt{ SrcType := Real }(
+                IN1 := #Sig.Value, 
+                IN2 := #tempHReset
+            )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3Dr";
+      S7_NetworkComment := "MLC_uh"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Le{ SrcType := Real }(
+                IN1 := #Sig.Value, 
+                IN2 := #LimL
+            )
+            S_SR(
+                Top := #Sig.L, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Gt{ SrcType := Real }(
+                IN1 := #Sig.Value, 
+                IN2 := #tempLReset
+            )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3mg";
+      S7_NetworkComment := "MLC_3Sb"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Le{ SrcType := Real }(
+                IN1 := #Sig.Value, 
+                IN2 := #LimLL
+            )
+            S_SR(
+                Top := #Sig.LL, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Gt{ SrcType := Real }(
+                IN1 := #Sig.Value, 
+                IN2 := #LimLLReset
+            )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+END_FUNCTION_BLOCK

@@ -1,0 +1,88 @@
+﻿{
+    S7_Optimized := "TRUE";
+    S7_Language := "LAD";
+    S7_BlockTitle := "MLC_4u3";
+}
+FUNCTION "FC_HmiCmd" : Void
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_48E";
+      S7_NetworkComment := "MLC_4Eq"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Hmi".CmdStart )
+            Coil( "DB_Cmd".CmdStart )
+            R_Coil( "DB_Hmi".CmdStart )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Hmi".CmdStop )
+            Coil( "DB_Cmd".CmdStop )
+            R_Coil( "DB_Hmi".CmdStop )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Hmi".CmdChangeover )
+            Coil( "DB_Cmd".CmdChangeover )
+            R_Coil( "DB_Hmi".CmdChangeover )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Hmi".CmdReset )
+            Coil( "DB_Cmd".CmdReset )
+            R_Coil( "DB_Hmi".CmdReset )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Hmi".CmdAck )
+            Coil( "DB_Cmd".CmdAck )
+            R_Coil( "DB_Hmi".CmdAck )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3ct"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Hmi".ManStartA )
+            Coil( "DB_Cmd".ManStartA )
+            R_Coil( "DB_Hmi".ManStartA )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Hmi".ManStopA )
+            Coil( "DB_Cmd".ManStopA )
+            R_Coil( "DB_Hmi".ManStopA )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Hmi".ServiceResetA )
+            Coil( "DB_Cmd".ServiceResetA )
+            R_Coil( "DB_Hmi".ServiceResetA )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3JN"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Hmi".ManStartB )
+            Coil( "DB_Cmd".ManStartB )
+            R_Coil( "DB_Hmi".ManStartB )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Hmi".ManStopB )
+            Coil( "DB_Cmd".ManStopB )
+            R_Coil( "DB_Hmi".ManStopB )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Hmi".ServiceResetB )
+            Coil( "DB_Cmd".ServiceResetB )
+            R_Coil( "DB_Hmi".ServiceResetB )
+        END_RUNG
+
+    END_NETWORK
+
+END_FUNCTION

@@ -1,0 +1,68 @@
+﻿<root>
+  <Comment Id="MLC_4TH">
+    <MultiLanguageText Lang="en-US">State stasiun, permissive, dan pompa</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4Ps">
+    <MultiLanguageText Lang="en-US">Interlock pompa</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_zY">
+    <MultiLanguageText Lang="en-US">Permissive start</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3y3">
+    <MultiLanguageText Lang="en-US">Semua permissive terpenuhi</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Ar">
+    <MultiLanguageText Lang="en-US">Permintaan start</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_598">
+    <MultiLanguageText Lang="en-US">Permintaan stop</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4dg">
+    <MultiLanguageText Lang="en-US">Start diterima</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4L5">
+    <MultiLanguageText Lang="en-US">Start ditolak</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4gx">
+    <MultiLanguageText Lang="en-US">Duty dan standby</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3F3">
+    <MultiLanguageText Lang="en-US">Awal: tetap di state sekarang</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3ub">
+    <MultiLanguageText Lang="en-US">STOPPED ke STARTING</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4Eq">
+    <MultiLanguageText Lang="en-US">Ke RUNNING</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_537">
+    <MultiLanguageText Lang="en-US">Ke TAKEOVER</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_Uu">
+    <MultiLanguageText Lang="en-US">FAULT ke STOPPED</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3iy">
+    <MultiLanguageText Lang="en-US">Stop dan level sangat rendah</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4sP">
+    <MultiLanguageText Lang="en-US">Alarm kritis</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3zA">
+    <MultiLanguageText Lang="en-US">Simpan state</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4R6">
+    <MultiLanguageText Lang="en-US">Stasiun aktif</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_52y">
+    <MultiLanguageText Lang="en-US">Perintah jalan A</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3jj">
+    <MultiLanguageText Lang="en-US">Perintah jalan B</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4NB">
+    <MultiLanguageText Lang="en-US">P-101A</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4C4">
+    <MultiLanguageText Lang="en-US">P-101B</MultiLanguageText>
+  </Comment>
+</root>

@@ -1,0 +1,29 @@
+﻿{
+    S7_Optimized := "TRUE";
+    S7_Language := "LAD";
+}
+ORGANIZATION_BLOCK "Cyclic100ms"
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4Et"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            "DB_PressureCtrl"()
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4Ya"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            "DB_PlantModel"()
+        END_RUNG
+
+    END_NETWORK
+
+END_ORGANIZATION_BLOCK

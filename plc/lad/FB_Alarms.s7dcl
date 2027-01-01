@@ -1,0 +1,569 @@
+﻿{
+    S7_Optimized := "TRUE";
+    S7_Language := "LAD";
+    S7_BlockTitle := "MLC_4hY";
+}
+FUNCTION_BLOCK "FB_Alarms"
+    VAR 
+        OldA01 : Bool;
+        OldA08 : Bool;
+        OldA09 : Bool;
+        OldA10 : Bool;
+        OldA12 : Bool;
+        OldA15 : Bool;
+        OldA16 : Bool;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonHH : TON_TIME;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonH : TON_TIME;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonArm : TON_TIME;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonL : TON_TIME;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonLL : TON_TIME;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonLevLL : TON_TIME;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonLevL : TON_TIME;
+        {
+             InstructionName := "TON_TIME";
+             LibVersion := "1.0"
+        }
+        tonStby : TON_TIME;
+    END_VAR
+    VAR CONSTANT 
+        StRunning : Int := 20;
+    END_VAR
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_35y";
+      S7_NetworkComment := "MLC_3Fg"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            I_Contact( "DB_IO".EStopOk )
+            S_SR(
+                Top := "DB_Alarms".W1.A01, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Cmd".CmdReset )
+            Contact( "DB_IO".EStopOk )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_hW";
+      S7_NetworkComment := "MLC_yc"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".PT101.Bad )
+            S_SR(
+                Top := "DB_Alarms".W1.A09, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            I_Contact( "DB_Station".PT101.Bad )
+            Contact( "DB_Cmd".CmdReset )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_iQ"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".LT101.Bad )
+            S_SR(
+                Top := "DB_Alarms".W1.A10, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Cmd".CmdReset )
+            I_Contact( "DB_Station".LT101.Bad )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4BZ";
+      S7_NetworkComment := "MLC_3Pq"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".FT101.Bad )
+            Coil( "DB_Alarms".W1.A11 )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3Xm";
+      S7_NetworkComment := "MLC_Tm"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".PT101.HH )
+            #tonHH.TON{ time_type := Time }(
+                PT := "DB_Param".PressHHTime, 
+                ET =>  
+            )
+            S_SR(
+                Top := "DB_Alarms".W1.A12, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Cmd".CmdReset )
+            I_Contact( "DB_Station".PT101.HH )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4bn"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".PT101.H )
+            #tonH.TON{ time_type := Time }(
+                PT := "DB_Param".PressHTime, 
+                ET =>  
+            )
+            Coil( "DB_Alarms".W1.A13 )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4nX"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".Active )
+            #tonArm.TON{ time_type := Time }(
+                PT := "DB_Param".PressArmTime, 
+                ET =>  
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Station".Active )
+            wire#w1
+            Ge{ SrcType := Real }(
+                IN1 := "DB_Station".PT101.Value, 
+                IN2 := "DB_Param".PressArm
+            )
+            wire#w2
+            S_SR(
+                Top := "DB_Alarms".PressArmed, 
+                R1 := wire#w3
+            )
+        END_RUNG
+        RUNG wire#w1
+            Contact( #tonArm.Q )
+        END_RUNG wire#w2
+        RUNG wire#powerrail
+            I_Contact( "DB_Station".Active )
+        END_RUNG wire#w3
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4bc"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".PressArmed )
+            Contact( "DB_Station".PT101.L )
+            #tonL.TON{ time_type := Time }(
+                PT := "DB_Param".PressLTime, 
+                ET =>  
+            )
+            Coil( "DB_Alarms".W1.A14 )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4Eq";
+      S7_NetworkComment := "MLC_53W"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".PressArmed )
+            Contact( "DB_Station".PT101.LL )
+            #tonLL.TON{ time_type := Time }(
+                PT := "DB_Param".PressLLTime, 
+                ET =>  
+            )
+            S_SR(
+                Top := "DB_Alarms".W1.A15, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Cmd".CmdReset )
+            I_Contact( #tonLL.Q )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_Ti";
+      S7_NetworkComment := "MLC_nu"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".LT101.LL )
+            I_Contact( "DB_Station".LT101.Bad )
+            #tonLevLL.TON{ time_type := Time }(
+                PT := "DB_Param".LevelLLTime, 
+                ET =>  
+            )
+            Coil( "DB_Alarms".W1.A16 )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_YF"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".LT101.L )
+            I_Contact( "DB_Station".LT101.Bad )
+            #tonLevL.TON{ time_type := Time }(
+                PT := "DB_Param".LevelLTime, 
+                ET =>  
+            )
+            Coil( "DB_Alarms".W2.A17 )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4Ju";
+      S7_NetworkComment := "MLC_4zN"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".A.FltVfd )
+            Coil( "DB_Alarms".W1.A02 )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".A.FltStart )
+            Coil( "DB_Alarms".W1.A04 )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".A.FltDev )
+            Coil( "DB_Alarms".W1.A06 )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".A.FltBreaker )
+            Coil( "DB_Alarms".W2.A20 )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".A.FltComm )
+            Coil( "DB_Alarms".W2.A22 )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_k6";
+      S7_NetworkComment := "MLC_3Uf"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".B.FltVfd )
+            Coil( "DB_Alarms".W1.A03 )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".B.FltStart )
+            Coil( "DB_Alarms".W1.A05 )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".B.FltDev )
+            Coil( "DB_Alarms".W1.A07 )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".B.FltBreaker )
+            Coil( "DB_Alarms".W2.A21 )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".B.FltComm )
+            Coil( "DB_Alarms".W2.A23 )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4wg";
+      S7_NetworkComment := "MLC_3bn"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".Active )
+            I_Contact( "DB_Pumps".A.Available )
+            I_Contact( "DB_Pumps".B.Available )
+            S_SR(
+                Top := "DB_Alarms".W1.A08, 
+                R1 := wire#w1
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Cmd".CmdReset )
+            I_Contact( "DB_Station".Active )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_aB"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Eq{ SrcType := Int }(
+                IN1 := "DB_Station".State, 
+                IN2 := #StRunning
+            )
+            I_Contact( "DB_Station".StbyAvail )
+            #tonStby.TON{ time_type := Time }(
+                PT := "DB_Param".StbyTime, 
+                ET =>  
+            )
+            Coil( "DB_Alarms".W2.A18 )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_iz"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Ge{ SrcType := DInt }(
+                IN1 := "DB_Pumps".A.HoursService, 
+                IN2 := "DB_Param".ServiceHours
+            )
+            wire#w1
+            Coil( "DB_Alarms".W2.A19 )
+        END_RUNG
+        RUNG wire#powerrail
+            Ge{ SrcType := DInt }(
+                IN1 := "DB_Pumps".B.HoursService, 
+                IN2 := "DB_Param".ServiceHours
+            )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3RT"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".W1.A01 )
+            wire#w1
+            Coil( "DB_Alarms".Trip )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".W1.A09 )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".W1.A10 )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".W1.A12 )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".W1.A15 )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".Trip )
+            wire#w2
+            Coil( "DB_Alarms".CritFault )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".W1.A08 )
+        END_RUNG wire#w2
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".CritFault )
+            wire#w3
+            Coil( "DB_Alarms".Critical )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".W1.A16 )
+        END_RUNG wire#w3
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_ae"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            P_Contact(
+                Top := "DB_Alarms".W1.A01, 
+                Bottom := #OldA01
+            )
+            wire#w1
+            S_SR(
+                Top := "DB_IO".Horn, 
+                R1 := wire#w2
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            P_Contact(
+                Top := "DB_Alarms".W1.A08, 
+                Bottom := #OldA08
+            )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            P_Contact(
+                Top := "DB_Alarms".W1.A09, 
+                Bottom := #OldA09
+            )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            P_Contact(
+                Top := "DB_Alarms".W1.A10, 
+                Bottom := #OldA10
+            )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            P_Contact(
+                Top := "DB_Alarms".W1.A12, 
+                Bottom := #OldA12
+            )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            P_Contact(
+                Top := "DB_Alarms".W1.A15, 
+                Bottom := #OldA15
+            )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            P_Contact(
+                Top := "DB_Alarms".W1.A16, 
+                Bottom := #OldA16
+            )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            Contact( "DB_Cmd".CmdAck )
+        END_RUNG wire#w2
+        RUNG wire#powerrail
+            Contact( "DB_Cmd".CmdReset )
+        END_RUNG wire#w2
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_54q"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".A.Running )
+            wire#w1
+            Coil( "DB_IO".LampRun )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".B.Running )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3WF"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".Critical )
+            wire#w1
+            Coil( "DB_IO".LampFault )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".A.Fault )
+        END_RUNG wire#w1
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".B.Fault )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4zL";
+      S7_NetworkComment := "MLC_33q"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            GATHER{
+                dest_type := Word; 
+                src_type := Bool; 
+                DisableENO := TRUE
+            }(
+                IN := "DB_Alarms".W1, 
+                OUT => "DB_Alarms".Word1
+            )
+            GATHER{
+                dest_type := Word; 
+                src_type := Bool; 
+                DisableENO := TRUE
+            }(
+                IN := "DB_Alarms".W2, 
+                OUT => "DB_Alarms".Word2
+            )
+        END_RUNG
+
+    END_NETWORK
+
+END_FUNCTION_BLOCK

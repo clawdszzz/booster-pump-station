@@ -1,0 +1,181 @@
+screen,name,type,x,y,w,h,content,tag,animation,event,mock,style
+Overview,HdrBar,Rect,0,0,800,36,,,,,,bg=4A4F56
+Overview,HdrTitle,Text,10,6,270,24,Booster Pump Station,,,,,fg=FFFFFF;b;s=13
+Overview,HdrState,Sym,290,6,200,24,TL_State,DB_Station.State,"Latar: 90 merah, 30 kuning, selain itu abu-abu gelap",,State: RUNNING,fg=FFFFFF;s=11;a=c;bg=4A4F56
+Overview,HdrAlarm,AlarmInd,246,0,37,53,"Jumlah alarm aktif. Hanya tampilan, di Global screen",,,,hide,s=10
+Overview,HdrClock,Clock,604,6,190,24,Tanggal dan jam HMI,,,,12/25/2026 10:24:05 AM,fg=FFFFFF;s=10;a=r;bg=4A4F56
+Overview,NavOverview,Button,8,440,256,36,Overview,,,Click: ActivateScreen Overview,,bg=FFFFFF;b;s=11
+Overview,NavPompa,Button,272,440,256,36,Pompa,,,Click: ActivateScreen Pompa,,bg=8B929B;fg=FFFFFF;s=11
+Overview,NavAlarm,Button,536,440,256,36,Alarm,,,Click: ActivateScreen Alarm,,bg=8B929B;fg=FFFFFF;s=11
+Overview,Alarm view_1,AlarmView,562,242,220,140,Tersembunyi. Kelas Kritis dan Tinggi,,,,hide,
+Overview,Tank,Graphic,15,142,98,174,Tanks/Tank_tall_light.emf,,,,,
+Overview,LevelBar,Bar,53,166,22,132,Skala 0-3 m,DB_Station.LT101.Value,,,0.67,
+Overview,Pipe1,Graphic,112,283,22,36,Pipes/Pipe_horizontal_light.emf,,,,,
+Overview,Pipe2,Graphic,134,283,36,36,Pipes/Pipe_tee_down_light.emf,,,,,
+Overview,Pipe3,Graphic,170,283,28,36,Pipes/Pipe_horizontal_light.emf,,,,,
+Overview,Pipe4,Graphic,134,176,36,107,Pipes/Pipe_vertical_light.emf,,,,,
+Overview,Pipe5,Graphic,134,140,36,36,Pipes/90_degree_bend_2_light.emf,,,,,
+Overview,Pipe6,Graphic,170,140,28,36,Pipes/Pipe_horizontal_light.emf,,,,,
+Overview,Pipe7,Graphic,294,114,33,36,Pipes/Pipe_horizontal_light.emf,,,,,
+Overview,Pipe8,Graphic,327,114,36,36,Pipes/90_degree_bend_1_light.emf,,,,,
+Overview,Pipe9,Graphic,327,150,36,34,Pipes/Pipe_vertical_light.emf,,,,,
+Overview,Pipe10,Graphic,327,184,36,36,Pipes/Pipe_tee_left_light.emf,,,,,
+Overview,Pipe11,Graphic,327,220,36,37,Pipes/Pipe_vertical_light.emf,,,,,
+Overview,Pipe12,Graphic,327,257,36,36,Pipes/90_degree_bend_4_light.emf,,,,,
+Overview,Pipe13,Graphic,294,257,33,36,Pipes/Pipe_horizontal_light.emf,,,,,
+Overview,Pipe14,Graphic,363,184,180,36,Pipes/Pipe_horizontal_light.emf,,,,,
+Overview,NameA,Text,166,68,166,17,P-101A,,,,,b;s=11;a=c
+Overview,DutyA,Sym,166,85,166,15,TL_DutyA,DB_Station.DutyB,,,Duty,s=9;a=c;bg=D4D6D8
+Overview,PumpA_Grey,Graphic,196,119,100,72,Pumps/HorizontalPumpLeft2_grey.emf,,,,hide,
+Overview,PumpA_Yellow,Graphic,196,119,100,72,Pumps/HorizontalPumpLeft2_yellow.emf,DB_Pumps.A.Available,Terlihat jika 0,,hide,
+Overview,PumpA_Green,Graphic,196,119,100,72,Pumps/HorizontalPumpLeft2_green.emf,DB_Pumps.A.Running,Terlihat jika 1,,,
+Overview,PumpA_Red,Graphic,196,119,100,72,Pumps/HorizontalPumpLeft2_red.emf,DB_Pumps.A.Fault,Terlihat jika 1,,hide,
+Overview,TxtA_Grey,Text,184,101,130,15,"Berhenti, siap",,,,hide,bg=D4D6D8;fg=202020;s=8.5;a=c
+Overview,TxtA_Yellow,Text,184,101,130,15,"Berhenti, tidak siap",DB_Pumps.A.Available,Terlihat jika 0,,hide,bg=FFD84D;fg=202020;s=8.5;a=c
+Overview,TxtA_Green,Text,184,101,130,15,Jalan,DB_Pumps.A.Running,Terlihat jika 1,,,bg=D4D6D8;fg=202020;s=8.5;a=c
+Overview,TxtA_Red,Text,184,101,130,15,FAULT,DB_Pumps.A.Fault,Terlihat jika 1,,hide,bg=C62828;fg=FFFFFF;s=8.5;a=c
+Overview,SpeedA,IO,206,192,80,17,999.9 %,DB_Pumps.A.SpeedAct,,,"88,0 %",s=9;a=c;bg=FFFFFF
+Overview,NameB,Text,166,211,166,17,P-101B,,,,,b;s=11;a=c
+Overview,DutyB,Sym,166,228,166,15,TL_DutyB,DB_Station.DutyB,,,Standby,s=9;a=c;bg=D4D6D8
+Overview,PumpB_Grey,Graphic,196,262,100,72,Pumps/HorizontalPumpLeft2_grey.emf,,,,,
+Overview,PumpB_Yellow,Graphic,196,262,100,72,Pumps/HorizontalPumpLeft2_yellow.emf,DB_Pumps.B.Available,Terlihat jika 0,,hide,
+Overview,PumpB_Green,Graphic,196,262,100,72,Pumps/HorizontalPumpLeft2_green.emf,DB_Pumps.B.Running,Terlihat jika 1,,hide,
+Overview,PumpB_Red,Graphic,196,262,100,72,Pumps/HorizontalPumpLeft2_red.emf,DB_Pumps.B.Fault,Terlihat jika 1,,hide,
+Overview,TxtB_Grey,Text,184,244,130,15,"Berhenti, siap",,,,,bg=D4D6D8;fg=202020;s=8.5;a=c
+Overview,TxtB_Yellow,Text,184,244,130,15,"Berhenti, tidak siap",DB_Pumps.B.Available,Terlihat jika 0,,hide,bg=FFD84D;fg=202020;s=8.5;a=c
+Overview,TxtB_Green,Text,184,244,130,15,Jalan,DB_Pumps.B.Running,Terlihat jika 1,,hide,bg=D4D6D8;fg=202020;s=8.5;a=c
+Overview,TxtB_Red,Text,184,244,130,15,FAULT,DB_Pumps.B.Fault,Terlihat jika 1,,hide,bg=C62828;fg=FFFFFF;s=8.5;a=c
+Overview,SpeedB,IO,206,335,80,17,999.9 %,DB_Pumps.B.SpeedAct,,,"0,0 %",s=9;a=c;bg=FFFFFF
+Overview,LblLevel,Text,15,84,110,15,Level tangki,,,,,s=9
+Overview,ValLevel,IO,15,99,110,26,9.99 m,DB_Station.LT101.Value,,,"2,00 m",b;s=12;a=r;bg=FFFFFF
+Overview,BadLevel,Text,15,99,110,26,SINYAL RUSAK,DB_Station.LT101.Bad,Terlihat jika 1,,hide,b;s=9;a=c;bg=C62828;fg=FFFFFF
+Overview,LblPress,Text,400,128,110,15,Tekanan,,,,,s=9
+Overview,ValPress,IO,400,143,110,26,99.99 bar,DB_Station.PT101.Value,,,"4,00 bar",b;s=12;a=r;bg=FFFFFF
+Overview,BadPress,Text,400,143,110,26,SINYAL RUSAK,DB_Station.PT101.Bad,Terlihat jika 1,,hide,b;s=9;a=c;bg=C62828;fg=FFFFFF
+Overview,LblFlow,Text,400,224,110,15,Flow,,,,,s=9
+Overview,ValFlow,IO,400,239,110,26,99.9 m³/h,DB_Station.FT101.Value,,,"10,0 m³/h",b;s=12;a=r;bg=FFFFFF
+Overview,BadFlow,Text,400,239,110,26,SINYAL RUSAK,DB_Station.FT101.Bad,Terlihat jika 1,,hide,b;s=9;a=c;bg=C62828;fg=FFFFFF
+Overview,TankL,Text,8,320,112,20,LEVEL RENDAH,DB_Station.LT101.L,Terlihat jika 1,,hide,b;s=9;a=c;bg=FFD84D
+Overview,TankLL,Text,8,320,112,20,LEVEL KRITIS,DB_Station.LT101.LL,Terlihat jika 1,,hide,b;s=9;a=c;bg=C62828;fg=FFFFFF
+Overview,LblSp,Text,400,68,140,15,"Setpoint (3,5-4,5 bar)",,,,,s=9
+Overview,InSp,IOin,400,83,110,36,99.99 bar,DB_Hmi.PressSp,,"Batas tag HMI: 3,5 dan 4,5","4,00 bar",b;s=12;a=r;bg=FFFFFF
+Overview,PidErr,Text,400,46,110,18,PID ERROR,DB_Station.PidError,Terlihat jika 1,,hide,b;s=9;a=c;bg=C62828;fg=FFFFFF
+Overview,Trend,Trend,552,44,240,166,"120 s. Kiri 0-6 bar, kanan 0-100 %",DB_Station.PT101.Value; DB_Hmi.PressSp; DB_Pumps.A.SpeedAct; DB_Pumps.B.SpeedAct,,,,
+Overview,LegP,Text,552,211,60,15,Tekanan,,,,,b;s=8;fg=1565C0
+Overview,LegSp,Text,614,211,60,15,Setpoint,,,,,b;s=8;fg=202020
+Overview,LegA,Text,676,211,60,15,Speed A,,,,,b;s=8;fg=8A5A00
+Overview,LegB,Text,734,211,60,15,Speed B,,,,,b;s=8;fg=7B1FA2
+Overview,PermBox,Rect,552,230,240,158,,,,,,bg=EDEEEF;line
+Overview,PermTitle,Text,558,233,226,16,Syarat start,,,,,b;s=9;bg=EDEEEF
+Overview,PermAlarm,Sym,558,251,228,17,TL_PermAlarm,DB_Station.PermAlarm,"Latar: 0 kuning, 1 abu-abu",,Tidak ada alarm kritis: OK,s=8.5;bg=EDEEEF
+Overview,PermEStop,Sym,558,270,228,17,TL_PermEStop,DB_Station.PermEStop,"Latar: 0 kuning, 1 abu-abu",,E-stop sehat: OK,s=8.5;bg=EDEEEF
+Overview,PermLocalStop,Sym,558,289,228,17,TL_PermLocalStop,DB_Station.PermLocalStop,"Latar: 0 kuning, 1 abu-abu",,Tombol stop panel lepas: OK,s=8.5;bg=EDEEEF
+Overview,PermLevel,Sym,558,308,228,17,TL_PermLevel,DB_Station.PermLevel,"Latar: 0 kuning, 1 abu-abu",,"Level di atas 0,6 m: OK",s=8.5;bg=EDEEEF
+Overview,PermPump,Sym,558,327,228,17,TL_PermPump,DB_Station.PermPump,"Latar: 0 kuning, 1 abu-abu",,Ada pompa tersedia: OK,s=8.5;bg=EDEEEF
+Overview,ChgTitle,Text,558,349,226,16,Syarat changeover,,,,,b;s=9;bg=EDEEEF
+Overview,StbyAvail,Sym,558,367,228,17,TL_StbyAvail,DB_Station.StbyAvail,"Latar: 0 kuning, 1 abu-abu",,Pompa standby siap: OK,s=8.5;bg=EDEEEF
+Overview,MsgChg,Text,8,364,536,24,Changeover sedang berjalan,DB_Station.ChgActive,Terlihat jika 1,,hide,b;s=10;a=c;bg=FFFFFF
+Overview,MsgStart,Text,8,364,536,24,Start ditolak. Lihat syarat start yang KURANG di kanan.,DB_Station.StartRejected,Terlihat jika 1,,hide,b;s=10;a=c;bg=FFD84D
+Overview,MsgChgRej,Text,8,364,536,24,Changeover ditolak. Perlu state RUNNING dan standby siap.,DB_Station.ChgRejected,Terlihat jika 1,,hide,b;s=10;a=c;bg=FFD84D
+Overview,MarkStart,Rect,8,394,8,42,,,,,,bg=2E7D32
+Overview,BtnStart,Button,16,394,182,42,Start,DB_Hmi.CmdStart,,Click: SetBit,,b;s=12
+Overview,MarkStop,Rect,206,394,8,42,,,,,,bg=C62828
+Overview,BtnStop,Button,214,394,182,42,Stop,DB_Hmi.CmdStop,,Click: SetBit,,b;s=12
+Overview,MarkChangeover,Rect,404,394,8,42,,,,,,bg=1565C0
+Overview,BtnChangeover,Button,412,394,182,42,Changeover,DB_Hmi.CmdChangeover,,Click: SetBit,,b;s=12
+Overview,MarkReset,Rect,602,394,8,42,,,,,,bg=757575
+Overview,BtnReset,Button,610,394,182,42,Reset,DB_Hmi.CmdReset,,Click: AlarmViewAcknowledgeAlarm Alarm view_1; SetBit,,b;s=12
+Pompa,HdrBar,Rect,0,0,800,36,,,,,,bg=4A4F56
+Pompa,HdrTitle,Text,10,6,270,24,Booster Pump Station,,,,,fg=FFFFFF;b;s=13
+Pompa,HdrState,Sym,290,6,200,24,TL_State,DB_Station.State,"Latar: 90 merah, 30 kuning, selain itu abu-abu gelap",,State: RUNNING,fg=FFFFFF;s=11;a=c;bg=4A4F56
+Pompa,HdrAlarm,AlarmInd,246,0,37,53,"Jumlah alarm aktif. Hanya tampilan, di Global screen",,,,2,s=10
+Pompa,HdrClock,Clock,604,6,190,24,Tanggal dan jam HMI,,,,12/25/2026 10:24:05 AM,fg=FFFFFF;s=10;a=r;bg=4A4F56
+Pompa,NavOverview,Button,8,440,256,36,Overview,,,Click: ActivateScreen Overview,,bg=8B929B;fg=FFFFFF;s=11
+Pompa,NavPompa,Button,272,440,256,36,Pompa,,,Click: ActivateScreen Pompa,,bg=FFFFFF;b;s=11
+Pompa,NavAlarm,Button,536,440,256,36,Alarm,,,Click: ActivateScreen Alarm,,bg=8B929B;fg=FFFFFF;s=11
+Pompa,BoxA,Rect,8,42,388,394,,,,,,bg=E3E5E7;line
+Pompa,NameA,Text,16,47,80,20,P-101A,,,,,b;s=12;bg=E3E5E7
+Pompa,DutyA,Sym,100,47,90,20,TL_DutyA,DB_Station.DutyB,,,Duty,s=10;bg=E3E5E7
+Pompa,PumpA_Grey,Graphic,20,72,110,79,Pumps/HorizontalPumpLeft2_grey.emf,,,,hide,
+Pompa,PumpA_Yellow,Graphic,20,72,110,79,Pumps/HorizontalPumpLeft2_yellow.emf,DB_Pumps.A.Available,Terlihat jika 0,,hide,
+Pompa,PumpA_Green,Graphic,20,72,110,79,Pumps/HorizontalPumpLeft2_green.emf,DB_Pumps.A.Running,Terlihat jika 1,,,
+Pompa,PumpA_Red,Graphic,20,72,110,79,Pumps/HorizontalPumpLeft2_red.emf,DB_Pumps.A.Fault,Terlihat jika 1,,hide,
+Pompa,TxtA_Grey,Text,14,154,122,17,"Berhenti, siap",,,,hide,bg=D4D6D8;fg=202020;s=8.5;a=c
+Pompa,TxtA_Yellow,Text,14,154,122,17,"Berhenti, tidak siap",DB_Pumps.A.Available,Terlihat jika 0,,hide,bg=FFD84D;fg=202020;s=8.5;a=c
+Pompa,TxtA_Green,Text,14,154,122,17,Jalan,DB_Pumps.A.Running,Terlihat jika 1,,,bg=D4D6D8;fg=202020;s=8.5;a=c
+Pompa,TxtA_Red,Text,14,154,122,17,FAULT,DB_Pumps.A.Fault,Terlihat jika 1,,hide,bg=C62828;fg=FFFFFF;s=8.5;a=c
+Pompa,LblActA,Text,150,74,130,20,Kecepatan aktual,,,,,s=9;bg=E3E5E7
+Pompa,ActA,IO,284,72,104,22,999.9 %,DB_Pumps.A.SpeedAct,,,"88,0 %",b;s=10;a=r;bg=FFFFFF
+Pompa,LblRefA,Text,150,99,130,20,Setpoint kecepatan,,,,,s=9;bg=E3E5E7
+Pompa,RefA,IO,284,97,104,22,999.9 %,DB_Pumps.A.SpeedRef,,,"88,0 %",b;s=10;a=r;bg=FFFFFF
+Pompa,LblHrsA,Text,150,124,130,20,Jam operasi total,,,,,s=9;bg=E3E5E7
+Pompa,HrsA,IO,284,122,104,22,999999 h,DB_Pumps.A.HoursTotal,,,1520 h,b;s=10;a=r;bg=FFFFFF
+Pompa,LblSvcA,Text,150,149,130,20,Jam sejak servis,,,,,s=9;bg=E3E5E7
+Pompa,SvcA,IO,284,147,104,22,999999 h,DB_Pumps.A.HoursService,,,320 h,b;s=10;a=r;bg=FFFFFF
+Pompa,LblModeA,Text,16,176,120,15,Mode,,,,,b;s=9;bg=E3E5E7
+Pompa,ModeAutoA,Button,16,193,121,40,Auto,DB_Hmi.ModeA,Latar biru jika nilai = 1,Click: SetTag = 1,,b;s=10;bg=1565C0;fg=FFFFFF
+Pompa,ModeManA,Button,141,193,121,40,Manual,DB_Hmi.ModeA,Latar biru jika nilai = 2,Click: SetTag = 2,,b;s=10;
+Pompa,ModeOosA,Button,266,193,121,40,Out of Service,DB_Hmi.ModeA,Latar biru jika nilai = 3,Click: SetTag = 3,,b;s=10;
+Pompa,LblManA,Text,16,246,190,20,Kecepatan manual (50-100 %),,,,,s=9;bg=E3E5E7
+Pompa,ManSpA,IOin,284,238,104,34,999.9 %,DB_Hmi.ManSpeedA,,Batas tag HMI: 50 dan 100,"88,0 %",b;s=11;a=r;bg=FFFFFF
+Pompa,ManHintA,Text,16,278,372,40,Start dan Stop manual muncul di mode Manual,DB_Pumps.A.ModeManual,Terlihat jika 0,,,s=9;a=c;bg=E3E5E7;fg=505050
+Pompa,ManStartA,Button,16,278,182,40,Start manual,DB_Hmi.ManStartA,Terlihat jika DB_Pumps.A.ModeManual = 1,Click: SetBit,hide,b;s=10
+Pompa,ManStopA,Button,206,278,182,40,Stop manual,DB_Hmi.ManStopA,Terlihat jika DB_Pumps.A.ModeManual = 1,Click: SetBit,hide,b;s=10
+Pompa,LblDiagA,Text,16,324,180,16,Diagnosa,,,,,b;s=9;bg=E3E5E7
+Pompa,FltVfdA,Sym,16,341,180,17,TL_FltVfd,DB_Pumps.A.FltVfd,"Latar: 1 merah, 0 abu-abu",,VFD: OK,s=9;bg=E3E5E7
+Pompa,FltStartA,Sym,16,359,180,17,TL_FltStart,DB_Pumps.A.FltStart,"Latar: 1 merah, 0 abu-abu",,Start: OK,s=9;bg=E3E5E7
+Pompa,FltDevA,Sym,16,377,180,17,TL_FltDev,DB_Pumps.A.FltDev,"Latar: 1 merah, 0 abu-abu",,Deviasi kecepatan: OK,s=9;bg=E3E5E7
+Pompa,FltBreakerA,Sym,16,395,180,17,TL_FltBreaker,DB_Pumps.A.FltBreaker,"Latar: 1 merah, 0 abu-abu",,Breaker: OK,s=9;bg=E3E5E7
+Pompa,FltCommA,Sym,16,413,180,17,TL_FltComm,DB_Pumps.A.FltComm,"Latar: 1 merah, 0 abu-abu",,Komunikasi: OK,s=9;bg=E3E5E7
+Pompa,InhA,Sym,206,341,182,17,TL_Inhibited,DB_Pumps.A.Inhibited,"Latar: 1 kuning, 0 abu-abu",,Switch-on inhibited: tidak,s=9;bg=E3E5E7
+Pompa,IlkA,Sym,206,359,182,17,TL_Interlock,DB_Station.Interlock,"Latar: 1 kuning, 0 abu-abu",,Interlock stasiun: tidak,s=9;bg=E3E5E7
+Pompa,BtnSvcA,Button,206,392,182,38,Nolkan jam servis,DB_Hmi.ServiceResetA,,Click: SetBit,,s=10
+Pompa,BoxB,Rect,404,42,388,394,,,,,,bg=E3E5E7;line
+Pompa,NameB,Text,412,47,80,20,P-101B,,,,,b;s=12;bg=E3E5E7
+Pompa,DutyB,Sym,496,47,90,20,TL_DutyB,DB_Station.DutyB,,,Standby,s=10;bg=E3E5E7
+Pompa,PumpB_Grey,Graphic,416,72,110,79,Pumps/HorizontalPumpLeft2_grey.emf,,,,hide,
+Pompa,PumpB_Yellow,Graphic,416,72,110,79,Pumps/HorizontalPumpLeft2_yellow.emf,DB_Pumps.B.Available,Terlihat jika 0,,hide,
+Pompa,PumpB_Green,Graphic,416,72,110,79,Pumps/HorizontalPumpLeft2_green.emf,DB_Pumps.B.Running,Terlihat jika 1,,hide,
+Pompa,PumpB_Red,Graphic,416,72,110,79,Pumps/HorizontalPumpLeft2_red.emf,DB_Pumps.B.Fault,Terlihat jika 1,,,
+Pompa,TxtB_Grey,Text,410,154,122,17,"Berhenti, siap",,,,hide,bg=D4D6D8;fg=202020;s=8.5;a=c
+Pompa,TxtB_Yellow,Text,410,154,122,17,"Berhenti, tidak siap",DB_Pumps.B.Available,Terlihat jika 0,,hide,bg=FFD84D;fg=202020;s=8.5;a=c
+Pompa,TxtB_Green,Text,410,154,122,17,Jalan,DB_Pumps.B.Running,Terlihat jika 1,,hide,bg=D4D6D8;fg=202020;s=8.5;a=c
+Pompa,TxtB_Red,Text,410,154,122,17,FAULT,DB_Pumps.B.Fault,Terlihat jika 1,,,bg=C62828;fg=FFFFFF;s=8.5;a=c
+Pompa,LblActB,Text,546,74,130,20,Kecepatan aktual,,,,,s=9;bg=E3E5E7
+Pompa,ActB,IO,680,72,104,22,999.9 %,DB_Pumps.B.SpeedAct,,,"0,0 %",b;s=10;a=r;bg=FFFFFF
+Pompa,LblRefB,Text,546,99,130,20,Setpoint kecepatan,,,,,s=9;bg=E3E5E7
+Pompa,RefB,IO,680,97,104,22,999.9 %,DB_Pumps.B.SpeedRef,,,"0,0 %",b;s=10;a=r;bg=FFFFFF
+Pompa,LblHrsB,Text,546,124,130,20,Jam operasi total,,,,,s=9;bg=E3E5E7
+Pompa,HrsB,IO,680,122,104,22,999999 h,DB_Pumps.B.HoursTotal,,,1488 h,b;s=10;a=r;bg=FFFFFF
+Pompa,LblSvcB,Text,546,149,130,20,Jam sejak servis,,,,,s=9;bg=E3E5E7
+Pompa,SvcB,IO,680,147,104,22,999999 h,DB_Pumps.B.HoursService,,,288 h,b;s=10;a=r;bg=FFFFFF
+Pompa,LblModeB,Text,412,176,120,15,Mode,,,,,b;s=9;bg=E3E5E7
+Pompa,ModeAutoB,Button,412,193,121,40,Auto,DB_Hmi.ModeB,Latar biru jika nilai = 1,Click: SetTag = 1,,b;s=10;bg=1565C0;fg=FFFFFF
+Pompa,ModeManB,Button,537,193,121,40,Manual,DB_Hmi.ModeB,Latar biru jika nilai = 2,Click: SetTag = 2,,b;s=10;
+Pompa,ModeOosB,Button,662,193,121,40,Out of Service,DB_Hmi.ModeB,Latar biru jika nilai = 3,Click: SetTag = 3,,b;s=10;
+Pompa,LblManB,Text,412,246,190,20,Kecepatan manual (50-100 %),,,,,s=9;bg=E3E5E7
+Pompa,ManSpB,IOin,680,238,104,34,999.9 %,DB_Hmi.ManSpeedB,,Batas tag HMI: 50 dan 100,"88,0 %",b;s=11;a=r;bg=FFFFFF
+Pompa,ManHintB,Text,412,278,372,40,Start dan Stop manual muncul di mode Manual,DB_Pumps.B.ModeManual,Terlihat jika 0,,,s=9;a=c;bg=E3E5E7;fg=505050
+Pompa,ManStartB,Button,412,278,182,40,Start manual,DB_Hmi.ManStartB,Terlihat jika DB_Pumps.B.ModeManual = 1,Click: SetBit,hide,b;s=10
+Pompa,ManStopB,Button,602,278,182,40,Stop manual,DB_Hmi.ManStopB,Terlihat jika DB_Pumps.B.ModeManual = 1,Click: SetBit,hide,b;s=10
+Pompa,LblDiagB,Text,412,324,180,16,Diagnosa,,,,,b;s=9;bg=E3E5E7
+Pompa,FltVfdB,Sym,412,341,180,17,TL_FltVfd,DB_Pumps.B.FltVfd,"Latar: 1 merah, 0 abu-abu",,VFD: FAULT,s=9;bg=C62828;fg=FFFFFF
+Pompa,FltStartB,Sym,412,359,180,17,TL_FltStart,DB_Pumps.B.FltStart,"Latar: 1 merah, 0 abu-abu",,Start: OK,s=9;bg=E3E5E7
+Pompa,FltDevB,Sym,412,377,180,17,TL_FltDev,DB_Pumps.B.FltDev,"Latar: 1 merah, 0 abu-abu",,Deviasi kecepatan: OK,s=9;bg=E3E5E7
+Pompa,FltBreakerB,Sym,412,395,180,17,TL_FltBreaker,DB_Pumps.B.FltBreaker,"Latar: 1 merah, 0 abu-abu",,Breaker: OK,s=9;bg=E3E5E7
+Pompa,FltCommB,Sym,412,413,180,17,TL_FltComm,DB_Pumps.B.FltComm,"Latar: 1 merah, 0 abu-abu",,Komunikasi: OK,s=9;bg=E3E5E7
+Pompa,InhB,Sym,602,341,182,17,TL_Inhibited,DB_Pumps.B.Inhibited,"Latar: 1 kuning, 0 abu-abu",,Switch-on inhibited: tidak,s=9;bg=E3E5E7
+Pompa,IlkB,Sym,602,359,182,17,TL_Interlock,DB_Station.Interlock,"Latar: 1 kuning, 0 abu-abu",,Interlock stasiun: tidak,s=9;bg=E3E5E7
+Pompa,BtnSvcB,Button,602,392,182,38,Nolkan jam servis,DB_Hmi.ServiceResetB,,Click: SetBit,,s=10
+Alarm,HdrBar,Rect,0,0,800,36,,,,,,bg=4A4F56
+Alarm,HdrTitle,Text,10,6,270,24,Booster Pump Station,,,,,fg=FFFFFF;b;s=13
+Alarm,HdrState,Sym,290,6,200,24,TL_State,DB_Station.State,"Latar: 90 merah, 30 kuning, selain itu abu-abu gelap",,State: FAULT,fg=FFFFFF;s=11;a=c;bg=C62828
+Alarm,HdrAlarm,AlarmInd,246,0,37,53,"Jumlah alarm aktif. Hanya tampilan, di Global screen",,,,4,s=10
+Alarm,HdrClock,Clock,604,6,190,24,Tanggal dan jam HMI,,,,12/25/2026 10:24:05 AM,fg=FFFFFF;s=10;a=r;bg=4A4F56
+Alarm,NavOverview,Button,8,440,256,36,Overview,,,Click: ActivateScreen Overview,,bg=8B929B;fg=FFFFFF;s=11
+Alarm,NavPompa,Button,272,440,256,36,Pompa,,,Click: ActivateScreen Pompa,,bg=8B929B;fg=FFFFFF;s=11
+Alarm,NavAlarm,Button,536,440,256,36,Alarm,,,Click: ActivateScreen Alarm,,bg=FFFFFF;b;s=11
+Alarm,Alarm view_1,AlarmView,8,56,784,330,"Alarm aktif. Kolom: kelas, waktu, tanggal, status, alarm",,,,,
+Alarm,BtnAck,Button,8,394,256,42,Acknowledge,DB_Hmi.CmdAck,,Click: SetBit; AlarmViewAcknowledgeAlarm Alarm view_1,,b;s=12
+Alarm,Horn,Sym,280,394,200,42,TL_Horn,DB_IO.Horn,"Latar: 1 merah, 0 abu-abu",,Sirine: BUNYI,b;s=11;a=c;bg=C62828;fg=FFFFFF
+Alarm,HintReset,Text,496,394,296,42,Reset alarm ada di layar Overview,,,,,s=9;a=r

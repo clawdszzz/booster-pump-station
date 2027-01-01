@@ -1,0 +1,47 @@
+﻿<root>
+  <Comment Id="MLC_4SA">
+    <MultiLanguageText Lang="en-US">Pemilihan duty, takeover, dan changeover</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4wF">
+    <MultiLanguageText Lang="en-US">Pompa duty tersedia</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4pC">
+    <MultiLanguageText Lang="en-US">Pompa standby tersedia</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4TZ">
+    <MultiLanguageText Lang="en-US">Pompa duty jalan</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Md">
+    <MultiLanguageText Lang="en-US">Takeover</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_32M">
+    <MultiLanguageText Lang="en-US">Changeover diterima</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_rb">
+    <MultiLanguageText Lang="en-US">Changeover ditolak</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4Fr">
+    <MultiLanguageText Lang="en-US">Selisih kecepatan standby</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3bB">
+    <MultiLanguageText Lang="en-US">Pompa standby jalan</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Bp">
+    <MultiLanguageText Lang="en-US">Changeover selesai</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3eG">
+    <MultiLanguageText Lang="en-US">Changeover aktif</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3ee">
+    <MultiLanguageText Lang="en-US">Duty harus bertukar</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_32k">
+    <MultiLanguageText Lang="en-US">Duty pindah ke B</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3dh">
+    <MultiLanguageText Lang="en-US">Duty pindah ke A</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_58Y">
+    <MultiLanguageText Lang="en-US">Simpan duty</MultiLanguageText>
+  </Comment>
+</root>

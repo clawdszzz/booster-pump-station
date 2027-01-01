@@ -1,0 +1,168 @@
+// =============================================================================
+// File  : 03_Data_Pompa_Analog.scl
+// Isi   : Tipe data dan DB pompa, stasiun, dan HMI. Hanya data, tidak ada logika.
+// Acuan : docs/01_FDS.md bagian 3, 9, 10, 14, dan 15; docs/07_Ladder_Guide.md
+//
+// Tahap 4 menambah delay alarm di DB_Param, state dan duty di DB_Station, dan
+// perintah stasiun di DB_Hmi. Data alarm ada di 04_Data_Alarm.scl.
+// Tahap 5 menambah setpoint di DB_Hmi dan status PID di DB_Station.
+// =============================================================================
+TYPE "UDT_AnalogIn"
+VERSION : 0.1
+   STRUCT
+      Value : Real;                 // nilai proses, menahan nilai valid terakhir
+      Bad : Bool;                   // 1 = sinyal rusak
+      HH : Bool;                    // batas tercapai, belum memakai delay alarm
+      H : Bool;
+      L : Bool;
+      LL : Bool;
+   END_STRUCT;
+END_TYPE
+
+TYPE "UDT_PumpVFD"
+VERSION : 0.1
+   STRUCT
+      ModeAuto : Bool;              // mode 1
+      ModeManual : Bool;            // mode 2
+      Available : Bool;             // siap dipakai stasiun
+      RunCmd : Bool;                // perintah jalan ke VFD
+      Running : Bool;               // ZSW1 bit 2
+      Inhibited : Bool;             // ZSW1 bit 6, hanya tampilan
+      Fault : Bool;                 // gabungan semua fault di bawah
+      FltVfd : Bool;                // A02 / A03
+      FltStart : Bool;              // A04 / A05
+      FltDev : Bool;                // A06 / A07
+      FltBreaker : Bool;            // A20 / A21
+      FltComm : Bool;               // A22 / A23
+      SpeedRef : Real;              // setpoint kecepatan [%]
+      SpeedAct : Real;              // kecepatan aktual [%]
+      HoursTotal : DInt;            // jam operasi total [h]
+      HoursService : DInt;          // jam sejak servis terakhir [h]
+   END_STRUCT;
+END_TYPE
+
+DATA_BLOCK "DB_Param"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      PressSpMin : Real := 3.5;         // batas setpoint tekanan [bar]
+      PressSpMax : Real := 4.5;
+      PressHH : Real := 5.5;            // A12
+      PressH : Real := 5.0;             // A13
+      PressL : Real := 3.0;             // A14
+      PressLL : Real := 2.0;            // A15
+      PressLLReset : Real := 2.1;       // PressLL + PressHyst
+      PressHyst : Real := 0.1;
+      PressArm : Real := 3.8;           // syarat aktif A14 dan A15
+      PressArmTime : Time := T#90s;
+      PressRange : Real := 10.0;        // rentang PT-101 [bar]
+      LevelLL : Real := 0.3;            // A16 [m]
+      LevelReset : Real := 0.6;         // A16 hilang, permissive start
+      LevelL : Real := 0.8;             // A17
+      LevelHyst : Real := 0.05;
+      LevelRange : Real := 3.0;         // rentang LT-101 [m]
+      FlowRange : Real := 40.0;         // rentang FT-101 [m3/h]
+      RawMin : Int := -691;             // 3.6 mA
+      RawMax : Int := 32511;            // 22.81 mA
+      BadTime : Time := T#1s;           // A09 - A11
+      StartTimeout : Time := T#3s;      // A04, A05
+      SpeedDevMax : Real := 10.0;       // A06, A07 [%]
+      SpeedDevTime : Time := T#8s;
+      CommTimeout : Time := T#1s;       // A22, A23
+      AckPulse : Time := T#500ms;       // acknowledge fault VFD
+      ManSpeedMin : Real := 50.0;       // [%]
+      ManSpeedMax : Real := 100.0;
+      ChgSpeedTol : Real := 5.0;        // changeover langkah 3 [%]
+      ServiceHours : DInt := 2000;      // A19 [h]
+      PressHHTime : Time := T#500ms;    // delay A12
+      PressHTime : Time := T#2s;        // delay A13
+      PressLTime : Time := T#10s;       // delay A14
+      PressLLTime : Time := T#10s;      // delay A15
+      LevelLLTime : Time := T#1s;       // delay A16
+      LevelLTime : Time := T#5s;        // delay A17
+      StbyTime : Time := T#2s;          // delay A18
+      MsgTime : Time := T#5s;           // lama pesan "ditolak" di HMI
+   END_VAR
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "DB_Pumps"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      A : "UDT_PumpVFD";
+      B : "UDT_PumpVFD";
+   END_VAR
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "DB_Station"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR RETAIN
+      DutyB : Bool := TRUE;             // 0 = duty A, 1 = duty B. Awal B, jadi start pertama memakai A
+   END_VAR
+   VAR
+      PT101 : "UDT_AnalogIn";
+      LT101 : "UDT_AnalogIn";
+      FT101 : "UDT_AnalogIn";
+      Interlock : Bool;                 // 1 = semua pompa harus berhenti
+      AutoRunA : Bool;                  // perintah jalan dari stasiun
+      AutoRunB : Bool;
+      AutoSpeed : Real := 70.0;         // kecepatan mode Auto [%], ditulis FB_PressureCtrl
+      PidState : Int;                   // 0 = inactive, 3 = automatic
+      PidError : Bool;                  // PID_Compact melaporkan error
+      State : Int;                      // 0 STOPPED, 10 STARTING, 20 RUNNING, 30 TAKEOVER, 90 FAULT
+      Active : Bool;                    // state 10, 20, atau 30
+      DutyAvail : Bool;                 // pompa duty tersedia
+      StbyAvail : Bool;                 // pompa standby tersedia
+      ChgActive : Bool;                 // changeover sedang berjalan
+      PermAlarm : Bool;                 // permissive: tidak ada alarm kritis
+      PermEStop : Bool;                 // permissive: E-stop sehat
+      PermLocalStop : Bool;             // permissive: tombol stop panel tidak ditekan
+      PermLevel : Bool;                 // permissive: level di atas LevelReset
+      PermPump : Bool;                  // permissive: minimal satu pompa tersedia
+      StartOk : Bool;                   // semua permissive terpenuhi
+      StartRejected : Bool;             // pesan HMI selama MsgTime
+      ChgRejected : Bool;               // pesan HMI selama MsgTime
+   END_VAR
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "DB_Hmi"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR RETAIN
+      ModeA : Int := 1;                 // 1 = Auto, 2 = Manual, 3 = Out of Service
+      ModeB : Int := 1;
+      PressSp : Real := 4.0;            // setpoint tekanan [bar], dibatasi FB_PressureCtrl
+   END_VAR
+   VAR
+      ManStartA : Bool;                 // pulsa, dihapus PLC setelah dibaca
+      ManStartB : Bool;
+      ManStopA : Bool;
+      ManStopB : Bool;
+      ManSpeedA : Real := 88.0;         // [%]
+      ManSpeedB : Real := 88.0;
+      ServiceResetA : Bool;
+      ServiceResetB : Bool;
+      CmdReset : Bool;                  // pulsa, dihapus PLC setelah dibaca
+      CmdStart : Bool;                  // perintah stasiun, pulsa
+      CmdStop : Bool;
+      CmdChangeover : Bool;
+      CmdAck : Bool;                    // acknowledge alarm, pulsa
+   END_VAR
+
+BEGIN
+
+END_DATA_BLOCK

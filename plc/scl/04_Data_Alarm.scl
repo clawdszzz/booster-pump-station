@@ -1,0 +1,71 @@
+// =============================================================================
+// File  : 04_Data_Alarm.scl
+// Isi   : Tipe data dan DB alarm untuk Tahap 4. Hanya data, tidak ada logika.
+// Butuh : -
+// Acuan : docs/01_FDS.md bagian 13, docs/04_Alarm_List.csv
+//
+// Urutan anggota UDT sama dengan nomor bit di Word1 dan Word2, jadi jangan
+// diubah. Kedua UDT berisi tepat 16 Bool supaya cocok dengan satu Word.
+// =============================================================================
+TYPE "UDT_AlarmWord1"
+VERSION : 0.1
+   STRUCT
+      A01 : Bool;          // bit 0: E-stop aktif (Kritis)
+      A02 : Bool;          // bit 1: VFD P-101A fault (Tinggi)
+      A03 : Bool;          // bit 2: VFD P-101B fault (Tinggi)
+      A04 : Bool;          // bit 3: P-101A gagal start (Tinggi)
+      A05 : Bool;          // bit 4: P-101B gagal start (Tinggi)
+      A06 : Bool;          // bit 5: P-101A deviasi kecepatan (Tinggi)
+      A07 : Bool;          // bit 6: P-101B deviasi kecepatan (Tinggi)
+      A08 : Bool;          // bit 7: Kedua pompa tidak tersedia (Kritis)
+      A09 : Bool;          // bit 8: Sinyal PT-101 rusak (Kritis)
+      A10 : Bool;          // bit 9: Sinyal LT-101 rusak (Kritis)
+      A11 : Bool;          // bit 10: Sinyal FT-101 rusak (Peringatan)
+      A12 : Bool;          // bit 11: Tekanan sangat tinggi (Kritis)
+      A13 : Bool;          // bit 12: Tekanan tinggi (Peringatan)
+      A14 : Bool;          // bit 13: Tekanan rendah (Peringatan)
+      A15 : Bool;          // bit 14: Tekanan sangat rendah (indikasi pipa bocor) (Kritis)
+      A16 : Bool;          // bit 15: Level tangki sangat rendah (Kritis)
+   END_STRUCT;
+END_TYPE
+
+TYPE "UDT_AlarmWord2"
+VERSION : 0.1
+   STRUCT
+      A17 : Bool;          // bit 0: Level tangki rendah (Peringatan)
+      A18 : Bool;          // bit 1: Standby tidak tersedia (Peringatan)
+      A19 : Bool;          // bit 2: Jam operasi mencapai batas servis (Info)
+      A20 : Bool;          // bit 3: Breaker P-101A terbuka (Tinggi)
+      A21 : Bool;          // bit 4: Breaker P-101B terbuka (Tinggi)
+      A22 : Bool;          // bit 5: VFD P-101A putus komunikasi (Tinggi)
+      A23 : Bool;          // bit 6: VFD P-101B putus komunikasi (Tinggi)
+      Spare07 : Bool;      // bit 7: cadangan
+      Spare08 : Bool;      // bit 8: cadangan
+      Spare09 : Bool;      // bit 9: cadangan
+      Spare10 : Bool;      // bit 10: cadangan
+      Spare11 : Bool;      // bit 11: cadangan
+      Spare12 : Bool;      // bit 12: cadangan
+      Spare13 : Bool;      // bit 13: cadangan
+      Spare14 : Bool;      // bit 14: cadangan
+      Spare15 : Bool;      // bit 15: cadangan
+   END_STRUCT;
+END_TYPE
+
+DATA_BLOCK "DB_Alarms"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      W1 : "UDT_AlarmWord1";            // status A01 - A16
+      W2 : "UDT_AlarmWord2";            // status A17 - A23
+      Word1 : Word;                     // salinan W1 untuk alarm HMI
+      Word2 : Word;                     // salinan W2 untuk alarm HMI
+      Trip : Bool;                      // A01, A09, A10, A12, A15: semua pompa berhenti, FAULT
+      CritFault : Bool;                 // Trip atau A08: stasiun ke FAULT
+      Critical : Bool;                  // CritFault atau A16: ada alarm kritis
+      PressArmed : Bool;                // A14 dan A15 boleh dinilai
+   END_VAR
+
+BEGIN
+
+END_DATA_BLOCK

@@ -1,0 +1,28 @@
+// 05_Data_Perintah.scl
+// Salinan perintah HMI untuk satu siklus. Hanya data, tanpa logika.
+//
+// FC_HmiCmd (LAD, network 1 di OB1) menyalin setiap perintah dari DB_Hmi ke sini
+// dan menghapus bit di DB_Hmi hanya jika salinannya 1. Semua blok lain membaca DB_Cmd.
+// Alasan: HMI bisa menulis kapan saja di tengah siklus (docs/06_FAT_Test_Plan.md bagian 7).
+
+DATA_BLOCK "DB_Cmd"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      CmdStart : Bool;                  // setiap tag bernilai 1 selama satu siklus
+      CmdStop : Bool;
+      CmdChangeover : Bool;
+      CmdReset : Bool;
+      CmdAck : Bool;
+      ManStartA : Bool;
+      ManStopA : Bool;
+      ServiceResetA : Bool;
+      ManStartB : Bool;
+      ManStopB : Bool;
+      ServiceResetB : Bool;
+   END_VAR
+
+BEGIN
+
+END_DATA_BLOCK

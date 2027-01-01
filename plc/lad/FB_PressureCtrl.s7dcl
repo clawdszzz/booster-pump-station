@@ -1,0 +1,169 @@
+﻿{
+    S7_Optimized := "TRUE";
+    S7_Language := "LAD";
+    S7_BlockTitle := "MLC_36N";
+}
+FUNCTION_BLOCK "FB_PressureCtrl"
+    VAR 
+        Mode : Int;
+        ModeActivate : Bool;
+    END_VAR
+    VAR_TEMP 
+        ReqAuto : Bool;
+        ReqOff : Bool;
+        tempOut : Real;
+    END_VAR
+    VAR CONSTANT 
+        MdInactive : Int := 0;
+        MdAutomatic : Int := 3;
+    END_VAR
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3sA"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            LIMIT{
+                value_type := Real; 
+                DisableENO := TRUE
+            }(
+                MN := "DB_Param".PressSpMin, 
+                IN := "DB_Hmi".PressSp, 
+                MX := "DB_Param".PressSpMax, 
+                OUT => "DB_Hmi".PressSp
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3K5"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".Active )
+            Eq{ SrcType := Int }(
+                IN1 := "DB_Station".PidState, 
+                IN2 := #MdInactive
+            )
+            Coil( #ReqAuto )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_43p"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            I_Contact( "DB_Station".Active )
+            Ne{ SrcType := Int }(
+                IN1 := "DB_Station".PidState, 
+                IN2 := #MdInactive
+            )
+            Coil( #ReqOff )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3Jv"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #ReqAuto )
+            Move{
+                Card := 1; 
+                DisableENO := TRUE
+            }(
+                IN := #MdAutomatic, 
+                OUT1 => #Mode
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #ReqOff )
+            Move{
+                Card := 1; 
+                DisableENO := TRUE
+            }(
+                IN := #MdInactive, 
+                OUT1 => #Mode
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_nv"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #ReqAuto )
+            wire#w1
+            I_Contact( #ModeActivate )
+            Coil( #ModeActivate )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #ReqOff )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_x9"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            "PID_Pressure".PID_Compact(
+                Setpoint := "DB_Hmi".PressSp, 
+                Input := "DB_Station".PT101.Value, 
+                Input_PER :=  , 
+                Disturbance :=  , 
+                ManualEnable :=  , 
+                ManualValue :=  , 
+                ErrorAck :=  , 
+                Reset :=  , 
+                ModeActivate := #ModeActivate, 
+                ScaledInput =>  , 
+                Output => #tempOut, 
+                Output_PER =>  , 
+                Output_PWM =>  , 
+                SetpointLimit_H =>  , 
+                SetpointLimit_L =>  , 
+                InputWarning_H =>  , 
+                InputWarning_L =>  , 
+                State => "DB_Station".PidState, 
+                Error => "DB_Station".PidError, 
+                ErrorBits =>  , 
+                Mode := #Mode
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3pp"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            LIMIT{
+                value_type := Real; 
+                DisableENO := TRUE
+            }(
+                MN := "PID_Pressure".Config.OutputLowerLimit, 
+                IN := #tempOut, 
+                MX := "PID_Pressure".Config.OutputUpperLimit, 
+                OUT => "DB_Station".AutoSpeed
+            )
+        END_RUNG
+
+    END_NETWORK
+
+END_FUNCTION_BLOCK

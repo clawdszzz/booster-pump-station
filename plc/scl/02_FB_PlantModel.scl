@@ -1,0 +1,212 @@
+// =============================================================================
+// File   : 02_FB_PlantModel.scl
+// Isi    : FB_PlantModel - model proses, model VFD, dan fault injection
+// Butuh  : 01_DB_IO_Sim.scl
+// Panggil: satu kali di OB30 (100 ms), setelah FB_PressureCtrl
+// Acuan  : docs/01_FDS.md bagian 8 dan 16
+//
+// Blok ini MEMBACA output PLC dari DB_IO (STW1, NSOLL) dan MENULIS input PLC ke
+// DB_IO. Dengan hardware nyata, hapus panggilan blok ini dan isi DB_IO dari
+// %I dan %Q. Logika kontrol tidak berubah.
+//
+// Persamaan:
+//   Qpompa = SQRT((6.0*n^2 - P) / 0.003)   jika 6.0*n^2 > P, selain itu 0
+//   Qpakai = Demand * SQRT(P / 4.0)
+//   dP/dt  = (QA + QB - Qpakai) * (1000/3600) / 40
+// Dihitung 10 langkah x 10 ms, karena langkah 100 ms bisa tidak stabil saat flow
+// mendekati nol.
+//
+// Perilaku VFD yang disederhanakan [A]:
+//   - ZSW1 bit 2 tetap 1 selama melambat dengan OFF1, sampai pompa berhenti.
+//   - Fault dan OFF2 memakai ramp yang sama dengan OFF1.
+//   - ZSW1 bit 0 dan 1 hanya untuk tampilan.
+// =============================================================================
+FUNCTION_BLOCK "FB_PlantModel"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+   VAR
+      Press : Real;                          // tekanan header [bar]
+      PressMeas : Real;                      // tekanan setelah lag sensor [bar]
+      FlowOut : Real;                        // flow ke pemakai [m3/h]
+      Speed : Array[1..2] of Real;           // kecepatan pompa 0-1 (1 = A, 2 = B)
+      DriveOn : Array[1..2] of Bool;         // perintah jalan diterima VFD
+      Operating : Array[1..2] of Bool;       // VFD beroperasi, termasuk saat ramp OFF1
+      DriveFault : Array[1..2] of Bool;      // fault tersimpan di VFD
+      OnOld : Array[1..2] of Bool;           // STW1 bit 0 pada siklus lalu
+      AckOld : Array[1..2] of Bool;          // STW1 bit 7 pada siklus lalu
+   END_VAR
+
+   VAR_TEMP
+      tempStw : Array[1..2] of Word;
+      tempZsw : Array[1..2] of Word;
+      tempRef : Array[1..2] of Real;         // setpoint kecepatan 0-1
+      tempTarget : Array[1..2] of Real;      // tujuan ramp 0-1
+      tempPower : Array[1..2] of Bool;       // breaker tertutup
+      tempComm : Array[1..2] of Bool;        // PROFINET sehat
+      tempInject : Array[1..2] of Bool;
+      tempNoStart : Array[1..2] of Bool;
+      tempStuck : Array[1..2] of Bool;
+      tempWord : Word;
+      tempStatus : Word;
+      tempEnable : Array[1..2] of Bool;      // VFD boleh beroperasi
+      tempDemand : Real;
+      tempLevel : Real;
+      tempFlowSum : Real;
+      tempHead : Real;
+      j : Int;
+      k : Int;
+   END_VAR
+
+   VAR CONSTANT
+      SubSteps : Int := 10;                  // langkah per panggilan
+      StepTime : Real := 0.01;               // [s], SubSteps * StepTime = 0.1 s
+      HeadMax : Real := 6.0;                 // tekanan shut-off pada 100% [bar] [A]
+      PumpCoef : Real := 0.003;              // koefisien kurva pompa [A]
+      PressNom : Real := 4.0;                // tekanan acuan Demand [bar]
+      Vessel : Real := 40.0;                 // bejana tekan [L/bar] [A]
+      RampTime : Real := 5.0;                // ramp 0-100% [s] [A]
+      SensorLag : Real := 0.3;               // lag PT-101 [s]
+      RawBreak : Int := -32768;              // 0 mA = underflow
+   END_VAR
+
+BEGIN
+	// ---- 1. Sinyal panel dan perintah -------------------------------------
+	"DB_IO".EStopOk := "DB_Sim".EStopOk;
+	"DB_IO".LocalStop := "DB_Sim".LocalStop;
+	"DB_IO".LocalStart := "DB_Sim".LocalStart;
+	"DB_IO".BreakerOkA := "DB_Sim".BreakerOkA;
+	"DB_IO".BreakerOkB := "DB_Sim".BreakerOkB;
+
+	#tempStw[1] := "DB_IO".STW1_A;
+	#tempStw[2] := "DB_IO".STW1_B;
+	#tempRef[1] := LIMIT(MN := 0.0, IN := INT_TO_REAL("DB_IO".NSOLL_A) / 16384.0, MX := 1.0);
+	#tempRef[2] := LIMIT(MN := 0.0, IN := INT_TO_REAL("DB_IO".NSOLL_B) / 16384.0, MX := 1.0);
+	#tempPower[1] := "DB_Sim".BreakerOkA;
+	#tempPower[2] := "DB_Sim".BreakerOkB;
+	#tempComm[1] := "DB_Sim".VfdCommOkA AND "DB_Sim".BreakerOkA;   // tanpa daya, komunikasi juga putus
+	#tempComm[2] := "DB_Sim".VfdCommOkB AND "DB_Sim".BreakerOkB;
+	#tempInject[1] := "DB_Sim".FaultVfdA;
+	#tempInject[2] := "DB_Sim".FaultVfdB;
+	#tempNoStart[1] := "DB_Sim".NoStartA;
+	#tempNoStart[2] := "DB_Sim".NoStartB;
+	#tempStuck[1] := "DB_Sim".StuckSpeedA;
+	#tempStuck[2] := "DB_Sim".StuckSpeedB;
+	#tempDemand := LIMIT(MN := 0.0, IN := "DB_Sim".Demand, MX := 60.0);
+	#tempLevel := LIMIT(MN := 0.0, IN := "DB_Sim".ForceLevel, MX := 3.0);
+
+	// ---- 2. Logika VFD (telegram 1) ---------------------------------------
+	FOR #j := 1 TO 2 DO
+	    #tempWord := #tempStw[#j];
+
+	    // Fault tersimpan sampai ada tepi naik bit 7, atau daya VFD dimatikan
+	    IF NOT #tempPower[#j] THEN
+	        #DriveFault[#j] := FALSE;
+	    ELSIF #tempInject[#j] THEN
+	        #DriveFault[#j] := TRUE;
+	    ELSIF #tempComm[#j] AND #tempWord.%X7 AND NOT #AckOld[#j] THEN
+	        #DriveFault[#j] := FALSE;
+	    END_IF;
+
+	    // Syarat jalan: daya, komunikasi, tidak fault, bit 1-3 dan bit 10 = 1
+	    #tempEnable[#j] := #tempComm[#j] AND NOT #DriveFault[#j] AND NOT #tempNoStart[#j]
+	                   AND #tempWord.%X1 AND #tempWord.%X2 AND #tempWord.%X3 AND #tempWord.%X10;
+	    IF NOT #tempEnable[#j] OR NOT #tempWord.%X0 THEN
+	        #DriveOn[#j] := FALSE;
+	    ELSIF NOT #OnOld[#j] THEN
+	        #DriveOn[#j] := TRUE;                // hanya pada tepi naik bit 0
+	    END_IF;
+	    #OnOld[#j] := #tempWord.%X0;
+	    #AckOld[#j] := #tempWord.%X7;
+
+	    // Tujuan ramp
+	    IF NOT #DriveOn[#j] THEN
+	        #tempTarget[#j] := 0.0;
+	    ELSIF #tempStuck[#j] THEN
+	        #tempTarget[#j] := #Speed[#j];       // fault injection: kecepatan tertahan
+	    ELSIF #tempWord.%X4 AND #tempWord.%X5 AND #tempWord.%X6 THEN
+	        #tempTarget[#j] := #tempRef[#j];
+	    ELSE
+	        #tempTarget[#j] := 0.0;
+	    END_IF;
+	END_FOR;
+
+	// ---- 3. Proses: 10 langkah x 10 ms ------------------------------------
+	FOR #k := 1 TO #SubSteps DO
+	    #tempFlowSum := 0.0;
+	    FOR #j := 1 TO 2 DO
+	        IF #Speed[#j] < #tempTarget[#j] THEN
+	            #Speed[#j] := MIN(IN1 := #tempTarget[#j], IN2 := #Speed[#j] + #StepTime / #RampTime);
+	        ELSE
+	            #Speed[#j] := MAX(IN1 := #tempTarget[#j], IN2 := #Speed[#j] - #StepTime / #RampTime);
+	        END_IF;
+	        #tempHead := #HeadMax * #Speed[#j] * #Speed[#j];
+	        IF #tempHead > #Press THEN           // check valve: flow tidak pernah negatif
+	            #tempFlowSum := #tempFlowSum + SQRT((#tempHead - #Press) / #PumpCoef);
+	        END_IF;
+	    END_FOR;
+	    #FlowOut := #tempDemand * SQRT(#Press / #PressNom);
+	    #Press := MAX(IN1 := 0.0, IN2 := #Press + (#tempFlowSum - #FlowOut) / 3.6 / #Vessel * #StepTime);
+	    #PressMeas := #PressMeas + (#Press - #PressMeas) * #StepTime / #SensorLag;
+	END_FOR;
+
+	// ---- 4. Status word dan kecepatan aktual ------------------------------
+	FOR #j := 1 TO 2 DO
+	    // Setelah fault, OFF2, atau daya hilang, VFD tidak beroperasi lagi walaupun
+	    // pompa masih meluncur. Operasi kembali hanya lewat DriveOn.
+	    IF NOT #tempEnable[#j] THEN
+	        #Operating[#j] := FALSE;
+	    ELSIF #DriveOn[#j] THEN
+	        #Operating[#j] := TRUE;
+	    ELSIF #Speed[#j] <= 0.0 THEN
+	        #Operating[#j] := FALSE;
+	    END_IF;
+
+	    #tempWord := #tempStw[#j];
+	    #tempStatus := 16#0000;
+	    IF #tempComm[#j] THEN
+	        #tempStatus.%X0 := NOT #DriveFault[#j];
+	        #tempStatus.%X1 := #DriveOn[#j];
+	        #tempStatus.%X2 := #Operating[#j];
+	        #tempStatus.%X3 := #DriveFault[#j];
+	        #tempStatus.%X6 := #tempWord.%X0 AND NOT #DriveOn[#j];
+	    END_IF;
+	    #tempZsw[#j] := #tempStatus;
+	END_FOR;
+	"DB_IO".ZSW1_A := #tempZsw[1];
+	"DB_IO".ZSW1_B := #tempZsw[2];
+	"DB_IO".VfdCommOkA := #tempComm[1];
+	"DB_IO".VfdCommOkB := #tempComm[2];
+	IF #tempComm[1] THEN
+	    "DB_IO".NIST_A := REAL_TO_INT(#Speed[1] * 16384.0);
+	ELSE
+	    "DB_IO".NIST_A := 0;
+	END_IF;
+	IF #tempComm[2] THEN
+	    "DB_IO".NIST_B := REAL_TO_INT(#Speed[2] * 16384.0);
+	ELSE
+	    "DB_IO".NIST_B := 0;
+	END_IF;
+
+	// ---- 5. Sinyal analog, dibatasi ke rentang INT ------------------------
+	IF "DB_Sim".BreakPT101 THEN
+	    "DB_IO".PT101_Raw := #RawBreak;
+	ELSE
+	    "DB_IO".PT101_Raw := REAL_TO_INT(LIMIT(MN := 0.0, IN := #PressMeas / 10.0 * 27648.0, MX := 32767.0));
+	END_IF;
+	IF "DB_Sim".BreakLT101 THEN
+	    "DB_IO".LT101_Raw := #RawBreak;
+	ELSE
+	    "DB_IO".LT101_Raw := REAL_TO_INT(#tempLevel / 3.0 * 27648.0);
+	END_IF;
+	IF "DB_Sim".BreakFT101 THEN
+	    "DB_IO".FT101_Raw := #RawBreak;
+	ELSE
+	    "DB_IO".FT101_Raw := REAL_TO_INT(LIMIT(MN := 0.0, IN := #FlowOut / 40.0 * 27648.0, MX := 32767.0));
+	END_IF;
+
+	// ---- 6. Nilai tampilan --------------------------------------------------
+	"DB_Sim".ActPress := #Press;
+	"DB_Sim".ActFlow := #FlowOut;
+	"DB_Sim".ActSpeedA := #Speed[1] * 100.0;
+	"DB_Sim".ActSpeedB := #Speed[2] * 100.0;
+END_FUNCTION_BLOCK

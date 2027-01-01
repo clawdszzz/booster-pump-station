@@ -1,0 +1,37 @@
+# Project TIA Portal (besar, biner). Arsip .zap20 diunggah sebagai GitHub Release
+tia/
+*.ap20
+*.zap20
+
+# Rahasia: sertifikat dan kunci
+*.pfx
+*.p12
+*.pem
+*.key
+*.cer
+*.crt
+*.der
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# AutoCAD: file cadangan dan kunci (.dwg dan .pdf tetap di-commit)
+*.bak
+*.dwl
+*.dwl2
+*.sv$
+
+
+# Windows dan Office
+Thumbs.db
+desktop.ini
+~$*
+
+# Berkas kerja
+*.aux
+*.log
+
+# Video asli 1080p (33 MB). Versi 720p di repo bisa diputar di GitHub
+docs/video/BoosterPump_demo_1080p.mp4

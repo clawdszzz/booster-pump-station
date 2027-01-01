@@ -1,0 +1,107 @@
+﻿{
+    S7_Optimized := "TRUE";
+    S7_Language := "LAD";
+}
+ORGANIZATION_BLOCK "Main"
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3g3";
+      S7_NetworkComment := "MLC_m3"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            "FC_HmiCmd"()
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_y9";
+      S7_NetworkComment := "MLC_3Qv"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            "DB_AI_PT101"(
+                Raw := "DB_IO".PT101_Raw, 
+                Range := "DB_Param".PressRange, 
+                LimHH := "DB_Param".PressHH, 
+                LimH := "DB_Param".PressH, 
+                LimL := "DB_Param".PressL, 
+                LimLL := "DB_Param".PressLL, 
+                LimLLReset := "DB_Param".PressLLReset, 
+                Hyst := "DB_Param".PressHyst, 
+                Sig := "DB_Station".PT101
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_36X";
+      S7_NetworkComment := "MLC_3kN"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            "DB_AI_LT101"(
+                Raw := "DB_IO".LT101_Raw, 
+                Range := "DB_Param".LevelRange, 
+                LimHH :=  , 
+                LimH :=  , 
+                LimL := "DB_Param".LevelL, 
+                LimLL := "DB_Param".LevelLL, 
+                LimLLReset := "DB_Param".LevelReset, 
+                Hyst := "DB_Param".LevelHyst, 
+                Sig := "DB_Station".LT101
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_596";
+      S7_NetworkComment := "MLC_SJ"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            "DB_AI_FT101"(
+                Raw := "DB_IO".FT101_Raw, 
+                Range := "DB_Param".FlowRange, 
+                LimHH :=  , 
+                LimH :=  , 
+                LimL :=  , 
+                LimLL :=  , 
+                LimLLReset :=  , 
+                Hyst :=  , 
+                Sig := "DB_Station".FT101
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4YV"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            "DB_AlarmLogic"()
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_pM"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            "DB_StationLogic"()
+        END_RUNG
+
+    END_NETWORK
+
+END_ORGANIZATION_BLOCK

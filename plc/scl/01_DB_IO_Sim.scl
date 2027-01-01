@@ -1,0 +1,72 @@
+// =============================================================================
+// File  : 01_DB_IO_Sim.scl
+// Isi   : DB_IO (sinyal lapangan) dan DB_Sim (pemakaian dan fault injection)
+// Acuan : docs/02_IO_List.csv, docs/01_FDS.md bagian 16
+//
+// Nilai awal DB_IO dibuat sehat supaya OB1 yang berjalan sebelum OB30 pertama
+// tidak memunculkan alarm palsu.
+// =============================================================================
+DATA_BLOCK "DB_IO"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      EStopOk : Bool := TRUE;       // DI, NC, 1 = sehat
+      LocalStop : Bool := TRUE;     // DI, NC, 1 = tidak ditekan
+      LocalStart : Bool;            // DI, NO, 1 = ditekan
+      BreakerOkA : Bool := TRUE;    // DI, 1 = breaker tertutup
+      BreakerOkB : Bool := TRUE;
+      PT101_Raw : Int;              // AI, 0-27648 = 0-10 bar
+      LT101_Raw : Int := 18432;     // AI, 0-27648 = 0-3 m, awal 2.0 m
+      FT101_Raw : Int;              // AI, 0-27648 = 0-40 m3/h
+      ZSW1_A : Word;                // status word VFD-101A
+      NIST_A : Int;                 // kecepatan aktual, 16384 = 100%
+      ZSW1_B : Word;
+      NIST_B : Int;
+      VfdCommOkA : Bool := TRUE;    // diagnosa PROFINET, 1 = sehat
+      VfdCommOkB : Bool := TRUE;
+      STW1_A : Word;                // control word VFD-101A
+      NSOLL_A : Int;                // setpoint kecepatan, 16384 = 100%
+      STW1_B : Word;
+      NSOLL_B : Int;
+      LampRun : Bool;               // DO
+      LampFault : Bool;             // DO
+      Horn : Bool;                  // DO
+   END_VAR
+
+BEGIN
+
+END_DATA_BLOCK
+
+DATA_BLOCK "DB_Sim"
+{ S7_Optimized_Access := 'TRUE' }
+VERSION : 0.1
+NON_RETAIN
+   VAR
+      Demand : Real := 10.0;        // pemakaian pada 4.0 bar [m3/h], 0-60
+      ForceLevel : Real := 2.0;     // level tangki [m], 0-3
+      EStopOk : Bool := TRUE;       // 0 = E-stop ditekan
+      LocalStop : Bool := TRUE;     // 0 = tombol stop ditekan
+      LocalStart : Bool;            // 1 = tombol start ditekan
+      BreakerOkA : Bool := TRUE;    // 0 = breaker terbuka
+      BreakerOkB : Bool := TRUE;
+      VfdCommOkA : Bool := TRUE;    // 0 = PROFINET putus
+      VfdCommOkB : Bool := TRUE;
+      FaultVfdA : Bool;             // 1 = fault VFD
+      FaultVfdB : Bool;
+      NoStartA : Bool;              // 1 = VFD tidak mau start
+      NoStartB : Bool;
+      StuckSpeedA : Bool;           // 1 = kecepatan tertahan selama jalan
+      StuckSpeedB : Bool;
+      BreakPT101 : Bool;            // 1 = kabel sensor putus (0 mA)
+      BreakLT101 : Bool;
+      BreakFT101 : Bool;
+      ActPress : Real;              // tampilan: tekanan sebenarnya [bar]
+      ActFlow : Real;               // tampilan: flow ke pemakai [m3/h]
+      ActSpeedA : Real;             // tampilan: kecepatan pompa [%]
+      ActSpeedB : Real;
+   END_VAR
+
+BEGIN
+
+END_DATA_BLOCK

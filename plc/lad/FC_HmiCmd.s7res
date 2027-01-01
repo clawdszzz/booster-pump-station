@@ -1,0 +1,17 @@
+﻿<root>
+  <Comment Id="MLC_4u3">
+    <MultiLanguageText Lang="en-US">Salin perintah HMI</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4Eq">
+    <MultiLanguageText Lang="en-US">Bit HMI dibaca satu kali, di awal siklus. Dihapus hanya jika sudah terbaca.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_48E">
+    <MultiLanguageText Lang="en-US">Perintah stasiun</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3ct">
+    <MultiLanguageText Lang="en-US">Perintah P-101A</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3JN">
+    <MultiLanguageText Lang="en-US">Perintah P-101B</MultiLanguageText>
+  </Comment>
+</root>

@@ -1,0 +1,475 @@
+﻿{
+    S7_Optimized := "TRUE";
+    S7_Language := "LAD";
+    S7_BlockTitle := "MLC_4TH";
+}
+FUNCTION_BLOCK "FB_Station"
+    VAR 
+        {
+             InstructionName := "TP_TIME";
+             LibVersion := "1.0";
+             S7_Setpoint := "False"
+        }
+        tpReject : TP_TIME;
+        OldLocalStart : Bool;
+        DutyStandby : _.FB_DutyStandby;
+        PumpA : _.FB_PumpVFD;
+        PumpB : _.FB_PumpVFD;
+    END_VAR
+    VAR_TEMP 
+        StartReq : Bool;
+        StopReq : Bool;
+        StartAccept : Bool;
+        DutyRunning : Bool;
+        Takeover : Bool;
+        ChgAccept : Bool;
+        NextState : Int;
+    END_VAR
+    VAR CONSTANT 
+        StStopped : Int := 0;
+        StStarting : Int := 10;
+        StRunning : Int := 20;
+        StTakeover : Int := 30;
+        StFault : Int := 90;
+    END_VAR
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4Ps"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".Trip )
+            wire#w1
+            Coil( "DB_Station".Interlock )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".W1.A16 )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_zY"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            I_Contact( "DB_Alarms".Critical )
+            Coil( "DB_Station".PermAlarm )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_IO".EStopOk )
+            Coil( "DB_Station".PermEStop )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_IO".LocalStop )
+            Coil( "DB_Station".PermLocalStop )
+        END_RUNG
+        RUNG wire#powerrail
+            Gt{ SrcType := Real }(
+                IN1 := "DB_Station".LT101.Value, 
+                IN2 := "DB_Param".LevelReset
+            )
+            Coil( "DB_Station".PermLevel )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".A.Available )
+            wire#w1
+            Coil( "DB_Station".PermPump )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Pumps".B.Available )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3y3"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".PermAlarm )
+            Contact( "DB_Station".PermEStop )
+            Contact( "DB_Station".PermLocalStop )
+            Contact( "DB_Station".PermLevel )
+            Contact( "DB_Station".PermPump )
+            Coil( "DB_Station".StartOk )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3Ar"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Cmd".CmdStart )
+            wire#w1
+            Coil( #StartReq )
+        END_RUNG
+        RUNG wire#powerrail
+            P_Contact(
+                Top := "DB_IO".LocalStart, 
+                Bottom := #OldLocalStart
+            )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_598"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Cmd".CmdStop )
+            wire#w1
+            Coil( #StopReq )
+        END_RUNG
+        RUNG wire#powerrail
+            I_Contact( "DB_IO".LocalStop )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4dg"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Eq{ SrcType := Int }(
+                IN1 := "DB_Station".State, 
+                IN2 := #StStopped
+            )
+            Contact( #StartReq )
+            I_Contact( #StopReq )
+            Contact( "DB_Station".StartOk )
+            Coil( #StartAccept )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4L5"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #StartReq )
+            I_Contact( "DB_Station".Active )
+            I_Contact( #StartAccept )
+            #tpReject.TP{ time_type := Time }(
+                PT := "DB_Param".MsgTime, 
+                ET =>  
+            )
+            Coil( "DB_Station".StartRejected )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4gx"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            #DutyStandby(
+                StartAccept := #StartAccept, 
+                DutyRunning => #DutyRunning, 
+                Takeover => #Takeover, 
+                ChgAccept => #ChgAccept
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3F3"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Move{
+                Card := 1; 
+                DisableENO := TRUE
+            }(
+                IN := "DB_Station".State, 
+                OUT1 => #NextState
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3ub"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #StartAccept )
+            Move{
+                Card := 1; 
+                DisableENO := TRUE
+            }(
+                IN := #StStarting, 
+                OUT1 => #NextState
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4Eq"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Eq{ SrcType := Int }(
+                IN1 := "DB_Station".State, 
+                IN2 := #StStarting
+            )
+            wire#w1
+            I_Contact( "DB_Station".ChgActive )
+            Contact( "DB_Station".DutyAvail )
+            Contact( #DutyRunning )
+            Move{
+                Card := 1; 
+                DisableENO := TRUE
+            }(
+                IN := #StRunning, 
+                OUT1 => #NextState
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Eq{ SrcType := Int }(
+                IN1 := "DB_Station".State, 
+                IN2 := #StTakeover
+            )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_537"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #Takeover )
+            wire#w1
+            Move{
+                Card := 1; 
+                DisableENO := TRUE
+            }(
+                IN := #StTakeover, 
+                OUT1 => #NextState
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( #ChgAccept )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_Uu"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Eq{ SrcType := Int }(
+                IN1 := "DB_Station".State, 
+                IN2 := #StFault
+            )
+            Contact( "DB_Cmd".CmdReset )
+            I_Contact( "DB_Alarms".Critical )
+            Move{
+                Card := 1; 
+                DisableENO := TRUE
+            }(
+                IN := #StStopped, 
+                OUT1 => #NextState
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3iy"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( #StopReq )
+            wire#w1
+            Ne{ SrcType := Int }(
+                IN1 := "DB_Station".State, 
+                IN2 := #StFault
+            )
+            Move{
+                Card := 1; 
+                DisableENO := TRUE
+            }(
+                IN := #StStopped, 
+                OUT1 => #NextState
+            )
+        END_RUNG
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".W1.A16 )
+        END_RUNG wire#w1
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4sP"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Alarms".CritFault )
+            Move{
+                Card := 1; 
+                DisableENO := TRUE
+            }(
+                IN := #StFault, 
+                OUT1 => #NextState
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3zA"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Move{
+                Card := 1; 
+                DisableENO := TRUE
+            }(
+                IN := #NextState, 
+                OUT1 => "DB_Station".State
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4R6"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Ge{ SrcType := Int }(
+                IN1 := "DB_Station".State, 
+                IN2 := #StStarting
+            )
+            Le{ SrcType := Int }(
+                IN1 := "DB_Station".State, 
+                IN2 := #StTakeover
+            )
+            Coil( "DB_Station".Active )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_52y"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".Active )
+            wire#w1
+            I_Contact( "DB_Station".DutyB )
+            wire#w2
+            Coil( "DB_Station".AutoRunA )
+        END_RUNG
+        RUNG wire#w1
+            Contact( "DB_Station".ChgActive )
+        END_RUNG wire#w2
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3jj"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Contact( "DB_Station".Active )
+            wire#w1
+            Contact( "DB_Station".DutyB )
+            wire#w2
+            Coil( "DB_Station".AutoRunB )
+        END_RUNG
+        RUNG wire#w1
+            Contact( "DB_Station".ChgActive )
+        END_RUNG wire#w2
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4NB"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            #PumpA(
+                Mode := "DB_Hmi".ModeA, 
+                AutoRun := "DB_Station".AutoRunA, 
+                AutoSpeed := "DB_Station".AutoSpeed, 
+                ManSpeed := "DB_Hmi".ManSpeedA, 
+                Interlock := "DB_Station".Interlock, 
+                LocalStop := "DB_IO".LocalStop, 
+                Reset := "DB_Cmd".CmdReset, 
+                BreakerOk := "DB_IO".BreakerOkA, 
+                VfdCommOk := "DB_IO".VfdCommOkA, 
+                ZSW1 := "DB_IO".ZSW1_A, 
+                NIST := "DB_IO".NIST_A, 
+                ManStart := "DB_Cmd".ManStartA, 
+                ManStop := "DB_Cmd".ManStopA, 
+                ServiceReset := "DB_Cmd".ServiceResetA, 
+                Pump := "DB_Pumps".A, 
+                STW1 => "DB_IO".STW1_A, 
+                NSOLL => "DB_IO".NSOLL_A
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_4C4"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            #PumpB(
+                Mode := "DB_Hmi".ModeB, 
+                AutoRun := "DB_Station".AutoRunB, 
+                AutoSpeed := "DB_Station".AutoSpeed, 
+                ManSpeed := "DB_Hmi".ManSpeedB, 
+                Interlock := "DB_Station".Interlock, 
+                LocalStop := "DB_IO".LocalStop, 
+                Reset := "DB_Cmd".CmdReset, 
+                BreakerOk := "DB_IO".BreakerOkB, 
+                VfdCommOk := "DB_IO".VfdCommOkB, 
+                ZSW1 := "DB_IO".ZSW1_B, 
+                NIST := "DB_IO".NIST_B, 
+                ManStart := "DB_Cmd".ManStartB, 
+                ManStop := "DB_Cmd".ManStopB, 
+                ServiceReset := "DB_Cmd".ServiceResetB, 
+                Pump := "DB_Pumps".B, 
+                STW1 => "DB_IO".STW1_B, 
+                NSOLL => "DB_IO".NSOLL_B
+            )
+        END_RUNG
+
+    END_NETWORK
+
+END_FUNCTION_BLOCK

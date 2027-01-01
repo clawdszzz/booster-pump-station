@@ -1,0 +1,24 @@
+id,word,bit,trigger_tag,priority,text,condition,delay_s,valid_state,latched,station_effect,reset,fat_test
+A01,Word1,0,DB_Alarms.Word1,Kritis,E-stop aktif,EStopOk = 0,0,Semua,Ya,FAULT,Manual,T15
+A02,Word1,1,DB_Alarms.Word1,Tinggi,VFD P-101A fault,ZSW1_A bit 3 = 1,0,Semua,Ya,Takeover jika duty,Manual,T05
+A03,Word1,2,DB_Alarms.Word1,Tinggi,VFD P-101B fault,ZSW1_B bit 3 = 1,0,Semua,Ya,Takeover jika duty,Manual,T08; T22
+A04,Word1,3,DB_Alarms.Word1,Tinggi,P-101A gagal start,Perintah jalan ada dan ZSW1_A bit 2 = 0,3,Semua,Ya,Takeover jika duty,Manual,T06
+A05,Word1,4,DB_Alarms.Word1,Tinggi,P-101B gagal start,Perintah jalan ada dan ZSW1_B bit 2 = 0,3,Semua,Ya,Takeover jika duty,Manual,T06; T29
+A06,Word1,5,DB_Alarms.Word1,Tinggi,P-101A deviasi kecepatan,Selisih NSOLL_A dan NIST_A > 10%,8,Semua,Ya,Takeover jika duty,Manual,T07
+A07,Word1,6,DB_Alarms.Word1,Tinggi,P-101B deviasi kecepatan,Selisih NSOLL_B dan NIST_B > 10%,8,Semua,Ya,Takeover jika duty,Manual,T07
+A08,Word1,7,DB_Alarms.Word1,Kritis,Kedua pompa tidak tersedia,Available A = 0 dan B = 0,0,"10, 20, 30",Ya,FAULT,Manual,T08
+A09,Word1,8,DB_Alarms.Word1,Kritis,Sinyal PT-101 rusak,Raw < -691 atau > 32511,1,Semua,Ya,FAULT,Manual,T14
+A10,Word1,9,DB_Alarms.Word1,Kritis,Sinyal LT-101 rusak,Raw < -691 atau > 32511,1,Semua,Ya,FAULT,Manual,T30
+A11,Word1,10,DB_Alarms.Word1,Peringatan,Sinyal FT-101 rusak,Raw < -691 atau > 32511,1,Semua,Tidak,Tidak ada,Otomatis,T19
+A12,Word1,11,DB_Alarms.Word1,Kritis,Tekanan sangat tinggi,PT-101 >= 5.5 bar,0.5,Semua,Ya,FAULT,Manual,T12
+A13,Word1,12,DB_Alarms.Word1,Peringatan,Tekanan tinggi,PT-101 >= 5.0 bar,2,Semua,Tidak,Tidak ada,Otomatis,T20
+A14,Word1,13,DB_Alarms.Word1,Peringatan,Tekanan rendah,PT-101 <= 3.0 bar,10,"10, 20, 30 setelah PressArm",Tidak,Tidak ada,Otomatis,T13
+A15,Word1,14,DB_Alarms.Word1,Kritis,Tekanan sangat rendah (indikasi pipa bocor),PT-101 <= 2.0 bar,10,"10, 20, 30 setelah PressArm",Ya,FAULT,Manual,T13
+A16,Word1,15,DB_Alarms.Word1,Kritis,Level tangki sangat rendah,LT-101 <= 0.3 m,1,Semua,Tidak,STOPPED,Otomatis di atas 0.6 m,T11; T16
+A17,Word2,0,DB_Alarms.Word2,Peringatan,Level tangki rendah,LT-101 <= 0.8 m,5,Semua,Tidak,Tidak ada,Otomatis,T21
+A18,Word2,1,DB_Alarms.Word2,Peringatan,Standby tidak tersedia,Pompa bukan duty Available = 0,2,20,Tidak,Tidak ada,Otomatis,T22
+A19,Word2,2,DB_Alarms.Word2,Info,Jam operasi mencapai batas servis,Jam sejak servis A atau B >= 2000 h,0,Semua,Tidak,Tidak ada,ServiceReset,T23
+A20,Word2,3,DB_Alarms.Word2,Tinggi,Breaker P-101A terbuka,BreakerOkA = 0,0,Semua,Ya,Takeover jika duty,Manual,T24
+A21,Word2,4,DB_Alarms.Word2,Tinggi,Breaker P-101B terbuka,BreakerOkB = 0,0,Semua,Ya,Takeover jika duty,Manual,T24
+A22,Word2,5,DB_Alarms.Word2,Tinggi,VFD P-101A putus komunikasi,VfdCommOkA = 0 dan BreakerOkA = 1,1,Semua,Ya,Takeover jika duty,Manual,T25
+A23,Word2,6,DB_Alarms.Word2,Tinggi,VFD P-101B putus komunikasi,VfdCommOkB = 0 dan BreakerOkB = 1,1,Semua,Ya,Takeover jika duty,Manual,T25

@@ -1,0 +1,69 @@
+hmi_tag,plc_tag,data_type,access,acquisition,min,max,used_in
+DB_Alarms_Word1,DB_Alarms.Word1,Word,Baca,500 ms,,,Discrete alarm
+DB_Alarms_Word2,DB_Alarms.Word2,Word,Baca,500 ms,,,Discrete alarm
+DB_Hmi_CmdAck,DB_Hmi.CmdAck,Bool,Baca/tulis,1 s,,,Alarm
+DB_Hmi_CmdChangeover,DB_Hmi.CmdChangeover,Bool,Baca/tulis,1 s,,,Overview
+DB_Hmi_CmdReset,DB_Hmi.CmdReset,Bool,Baca/tulis,1 s,,,Overview
+DB_Hmi_CmdStart,DB_Hmi.CmdStart,Bool,Baca/tulis,1 s,,,Overview
+DB_Hmi_CmdStop,DB_Hmi.CmdStop,Bool,Baca/tulis,1 s,,,Overview
+DB_Hmi_ManSpeedA,DB_Hmi.ManSpeedA,Real,Baca/tulis,1 s,50,100,Pompa
+DB_Hmi_ManSpeedB,DB_Hmi.ManSpeedB,Real,Baca/tulis,1 s,50,100,Pompa
+DB_Hmi_ManStartA,DB_Hmi.ManStartA,Bool,Baca/tulis,1 s,,,Pompa
+DB_Hmi_ManStartB,DB_Hmi.ManStartB,Bool,Baca/tulis,1 s,,,Pompa
+DB_Hmi_ManStopA,DB_Hmi.ManStopA,Bool,Baca/tulis,1 s,,,Pompa
+DB_Hmi_ManStopB,DB_Hmi.ManStopB,Bool,Baca/tulis,1 s,,,Pompa
+DB_Hmi_ModeA,DB_Hmi.ModeA,Int,Baca/tulis,500 ms,,,Pompa
+DB_Hmi_ModeB,DB_Hmi.ModeB,Int,Baca/tulis,500 ms,,,Pompa
+DB_Hmi_PressSp,DB_Hmi.PressSp,Real,Baca/tulis,1 s,3.5,4.5,Overview
+DB_Hmi_ServiceResetA,DB_Hmi.ServiceResetA,Bool,Baca/tulis,1 s,,,Pompa
+DB_Hmi_ServiceResetB,DB_Hmi.ServiceResetB,Bool,Baca/tulis,1 s,,,Pompa
+DB_IO_Horn,DB_IO.Horn,Bool,Baca,500 ms,,,Alarm
+DB_Pumps_A_Available,DB_Pumps.A.Available,Bool,Baca,1 s,,,Overview; Pompa
+DB_Pumps_A_Fault,DB_Pumps.A.Fault,Bool,Baca,500 ms,,,Overview; Pompa
+DB_Pumps_A_FltBreaker,DB_Pumps.A.FltBreaker,Bool,Baca,1 s,,,Pompa
+DB_Pumps_A_FltComm,DB_Pumps.A.FltComm,Bool,Baca,1 s,,,Pompa
+DB_Pumps_A_FltDev,DB_Pumps.A.FltDev,Bool,Baca,1 s,,,Pompa
+DB_Pumps_A_FltStart,DB_Pumps.A.FltStart,Bool,Baca,1 s,,,Pompa
+DB_Pumps_A_FltVfd,DB_Pumps.A.FltVfd,Bool,Baca,1 s,,,Pompa
+DB_Pumps_A_HoursService,DB_Pumps.A.HoursService,DInt,Baca,1 s,,,Pompa
+DB_Pumps_A_HoursTotal,DB_Pumps.A.HoursTotal,DInt,Baca,1 s,,,Pompa
+DB_Pumps_A_Inhibited,DB_Pumps.A.Inhibited,Bool,Baca,1 s,,,Pompa
+DB_Pumps_A_ModeManual,DB_Pumps.A.ModeManual,Bool,Baca,500 ms,,,Pompa
+DB_Pumps_A_Running,DB_Pumps.A.Running,Bool,Baca,500 ms,,,Overview; Pompa
+DB_Pumps_A_SpeedAct,DB_Pumps.A.SpeedAct,Real,Baca,1 s,,,Overview; Pompa
+DB_Pumps_A_SpeedRef,DB_Pumps.A.SpeedRef,Real,Baca,1 s,,,Pompa
+DB_Pumps_B_Available,DB_Pumps.B.Available,Bool,Baca,1 s,,,Overview; Pompa
+DB_Pumps_B_Fault,DB_Pumps.B.Fault,Bool,Baca,500 ms,,,Overview; Pompa
+DB_Pumps_B_FltBreaker,DB_Pumps.B.FltBreaker,Bool,Baca,1 s,,,Pompa
+DB_Pumps_B_FltComm,DB_Pumps.B.FltComm,Bool,Baca,1 s,,,Pompa
+DB_Pumps_B_FltDev,DB_Pumps.B.FltDev,Bool,Baca,1 s,,,Pompa
+DB_Pumps_B_FltStart,DB_Pumps.B.FltStart,Bool,Baca,1 s,,,Pompa
+DB_Pumps_B_FltVfd,DB_Pumps.B.FltVfd,Bool,Baca,1 s,,,Pompa
+DB_Pumps_B_HoursService,DB_Pumps.B.HoursService,DInt,Baca,1 s,,,Pompa
+DB_Pumps_B_HoursTotal,DB_Pumps.B.HoursTotal,DInt,Baca,1 s,,,Pompa
+DB_Pumps_B_Inhibited,DB_Pumps.B.Inhibited,Bool,Baca,1 s,,,Pompa
+DB_Pumps_B_ModeManual,DB_Pumps.B.ModeManual,Bool,Baca,500 ms,,,Pompa
+DB_Pumps_B_Running,DB_Pumps.B.Running,Bool,Baca,500 ms,,,Overview; Pompa
+DB_Pumps_B_SpeedAct,DB_Pumps.B.SpeedAct,Real,Baca,1 s,,,Overview; Pompa
+DB_Pumps_B_SpeedRef,DB_Pumps.B.SpeedRef,Real,Baca,1 s,,,Pompa
+DB_Station_ChgActive,DB_Station.ChgActive,Bool,Baca,500 ms,,,Overview
+DB_Station_ChgRejected,DB_Station.ChgRejected,Bool,Baca,500 ms,,,Overview
+DB_Station_DutyB,DB_Station.DutyB,Bool,Baca,1 s,,,Overview; Pompa
+DB_Station_FT101_Bad,DB_Station.FT101.Bad,Bool,Baca,1 s,,,Overview
+DB_Station_FT101_Value,DB_Station.FT101.Value,Real,Baca,1 s,,,Overview
+DB_Station_Interlock,DB_Station.Interlock,Bool,Baca,1 s,,,Pompa
+DB_Station_LT101_Bad,DB_Station.LT101.Bad,Bool,Baca,1 s,,,Overview
+DB_Station_LT101_L,DB_Station.LT101.L,Bool,Baca,1 s,,,Overview
+DB_Station_LT101_LL,DB_Station.LT101.LL,Bool,Baca,1 s,,,Overview
+DB_Station_LT101_Value,DB_Station.LT101.Value,Real,Baca,1 s,,,Overview
+DB_Station_PT101_Bad,DB_Station.PT101.Bad,Bool,Baca,1 s,,,Overview
+DB_Station_PT101_Value,DB_Station.PT101.Value,Real,Baca,1 s,,,Overview
+DB_Station_PermAlarm,DB_Station.PermAlarm,Bool,Baca,1 s,,,Overview
+DB_Station_PermEStop,DB_Station.PermEStop,Bool,Baca,1 s,,,Overview
+DB_Station_PermLevel,DB_Station.PermLevel,Bool,Baca,1 s,,,Overview
+DB_Station_PermLocalStop,DB_Station.PermLocalStop,Bool,Baca,1 s,,,Overview
+DB_Station_PermPump,DB_Station.PermPump,Bool,Baca,1 s,,,Overview
+DB_Station_PidError,DB_Station.PidError,Bool,Baca,1 s,,,Overview
+DB_Station_StartRejected,DB_Station.StartRejected,Bool,Baca,500 ms,,,Overview
+DB_Station_State,DB_Station.State,Int,Baca,500 ms,,,Alarm; Overview; Pompa
+DB_Station_StbyAvail,DB_Station.StbyAvail,Bool,Baca,1 s,,,Overview

@@ -1,0 +1,155 @@
+﻿<root>
+  <Comment Id="MLC_4Tj">
+    <MultiLanguageText Lang="en-US">Pompa dengan VFD: mode, fault, perintah telegram 1, dan jam operasi</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_57C">
+    <MultiLanguageText Lang="en-US">Mode 1 = Auto. Pompa mengikuti perintah stasiun.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4xr">
+    <MultiLanguageText Lang="en-US">Mode Auto</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_sG">
+    <MultiLanguageText Lang="en-US">Mode 2 = Manual. Pompa mengikuti tombol start dan stop di HMI.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3xK">
+    <MultiLanguageText Lang="en-US">Mode Manual</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_hB">
+    <MultiLanguageText Lang="en-US">Nilai mode lain otomatis Out of Service (U13).</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_uL">
+    <MultiLanguageText Lang="en-US">Pompa dalam layanan</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_447">
+    <MultiLanguageText Lang="en-US">Bit 2 jalan, bit 3 fault, bit 6 start dikunci.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4jB">
+    <MultiLanguageText Lang="en-US">Status word</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_i6">
+    <MultiLanguageText Lang="en-US">NIST telegram 1: 16384 = 100%.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4Bk">
+    <MultiLanguageText Lang="en-US">Kecepatan aktual</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3cc">
+    <MultiLanguageText Lang="en-US">Syarat VfdFault wajib: 16#04FE punya bit 0 = 0, jadi bisa menghentikan pompa yang sehat.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Nj">
+    <MultiLanguageText Lang="en-US">Pulsa acknowledge VFD</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4nH">
+    <MultiLanguageText Lang="en-US">AckActive ikut mereset, lihat U11.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_46h">
+    <MultiLanguageText Lang="en-US">Fault VFD (A02/A03)</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_ku">
+    <MultiLanguageText Lang="en-US">Tanpa delay. BreakerOk: 1 = sehat.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3rP">
+    <MultiLanguageText Lang="en-US">Breaker terbuka (A20/A21)</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_ff">
+    <MultiLanguageText Lang="en-US">Ditahan saat breaker terbuka.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Aq">
+    <MultiLanguageText Lang="en-US">Komunikasi putus (A22/A23)</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_47c">
+    <MultiLanguageText Lang="en-US">RunCmd berasal dari siklus sebelumnya.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_Pq">
+    <MultiLanguageText Lang="en-US">Gagal start (A04/A05)</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_rs">
+    <MultiLanguageText Lang="en-US">Selisih bisa positif atau negatif.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_324">
+    <MultiLanguageText Lang="en-US">Selisih kecepatan</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4rY">
+    <MultiLanguageText Lang="en-US">Delay 8 s lebih lama dari ramp 5 s.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3BT">
+    <MultiLanguageText Lang="en-US">Deviasi kecepatan (A06/A07)</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3yA">
+    <MultiLanguageText Lang="en-US">Satu fault saja sudah menghentikan pompa.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_37a">
+    <MultiLanguageText Lang="en-US">Gabungan fault</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4yN">
+    <MultiLanguageText Lang="en-US">Dipakai untuk memilih duty dan takeover.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_5AS">
+    <MultiLanguageText Lang="en-US">Pompa tersedia</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_QC">
+    <MultiLanguageText Lang="en-US">Reset dominan: stop selalu menang.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4FG">
+    <MultiLanguageText Lang="en-US">Perintah jalan manual</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_WG">
+    <MultiLanguageText Lang="en-US">Interlock berlaku untuk Auto dan Manual.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_593">
+    <MultiLanguageText Lang="en-US">Perintah jalan</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4Ph">
+    <MultiLanguageText Lang="en-US">Batas ini hanya untuk Manual.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4RF">
+    <MultiLanguageText Lang="en-US">Pilih sumber kecepatan</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_fN">
+    <MultiLanguageText Lang="en-US">Setpoint 0 saat pompa berhenti.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_ZV">
+    <MultiLanguageText Lang="en-US">Setpoint kecepatan</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4w6">
+    <MultiLanguageText Lang="en-US">16384 = 100%. 88% menjadi 14418.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3cM">
+    <MultiLanguageText Lang="en-US">NSOLL</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4b5">
+    <MultiLanguageText Lang="en-US">Prioritas: acknowledge, jalan, berhenti.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4F5">
+    <MultiLanguageText Lang="en-US">STW1</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4yf">
+    <MultiLanguageText Lang="en-US">SecTick = 1 selama satu siklus.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4PD">
+    <MultiLanguageText Lang="en-US">Detak 1 detik</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4mw">
+    <MultiLanguageText Lang="en-US">DInt menghitung tepat, Real tidak.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_WV">
+    <MultiLanguageText Lang="en-US">Hitung detik jalan</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4CP">
+    <MultiLanguageText Lang="en-US">Jam total tidak ikut di-reset.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4yr">
+    <MultiLanguageText Lang="en-US">Reset jam servis</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3cm">
+    <MultiLanguageText Lang="en-US">Pembagian DInt membuang sisa.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4Ae">
+    <MultiLanguageText Lang="en-US">Jam untuk HMI</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4rw">
+    <MultiLanguageText Lang="en-US">Harus network terakhir.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3bY">
+    <MultiLanguageText Lang="en-US">Hapus perintah HMI</MultiLanguageText>
+  </Comment>
+</root>

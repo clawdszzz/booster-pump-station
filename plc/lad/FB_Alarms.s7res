@@ -1,0 +1,98 @@
+﻿<root>
+  <Comment Id="MLC_4hY">
+    <MultiLanguageText Lang="en-US">Alarm A01-A23, sirine, lampu, dan ringkasan alarm kritis</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Fg">
+    <MultiLanguageText Lang="en-US">EStopOk: 1 = sehat. Kabel putus juga memunculkan alarm.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_35y">
+    <MultiLanguageText Lang="en-US">A01 E-stop aktif</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_yc">
+    <MultiLanguageText Lang="en-US">Delay sudah ada di FB_AnalogIn.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_hW">
+    <MultiLanguageText Lang="en-US">A09 sinyal PT-101 rusak</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_iQ">
+    <MultiLanguageText Lang="en-US">A10 sinyal LT-101 rusak</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Pq">
+    <MultiLanguageText Lang="en-US">Tanpa latch: flow hanya tampilan.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4BZ">
+    <MultiLanguageText Lang="en-US">A11 sinyal FT-101 rusak</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_Tm">
+    <MultiLanguageText Lang="en-US">Reset berhasil setelah tekanan turun.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Xm">
+    <MultiLanguageText Lang="en-US">A12 tekanan sangat tinggi</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4bn">
+    <MultiLanguageText Lang="en-US">A13 tekanan tinggi</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4nX">
+    <MultiLanguageText Lang="en-US">Syarat aktif alarm tekanan rendah</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4bc">
+    <MultiLanguageText Lang="en-US">A14 tekanan rendah</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_53W">
+    <MultiLanguageText Lang="en-US">Indikasi pipa bocor.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4Eq">
+    <MultiLanguageText Lang="en-US">A15 tekanan sangat rendah</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_nu">
+    <MultiLanguageText Lang="en-US">Hilang sendiri di atas 0,6 m.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_Ti">
+    <MultiLanguageText Lang="en-US">A16 level sangat rendah</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_YF">
+    <MultiLanguageText Lang="en-US">A17 level rendah</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4zN">
+    <MultiLanguageText Lang="en-US">A02, A04, A06, A20, A22.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4Ju">
+    <MultiLanguageText Lang="en-US">Fault P-101A</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Uf">
+    <MultiLanguageText Lang="en-US">A03, A05, A07, A21, A23.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_k6">
+    <MultiLanguageText Lang="en-US">Fault P-101B</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3bn">
+    <MultiLanguageText Lang="en-US">Hanya saat stasiun aktif (K2, U20).</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4wg">
+    <MultiLanguageText Lang="en-US">A08 kedua pompa tidak tersedia</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_aB">
+    <MultiLanguageText Lang="en-US">A18 standby tidak tersedia</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_iz">
+    <MultiLanguageText Lang="en-US">A19 batas servis</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3RT">
+    <MultiLanguageText Lang="en-US">Ringkasan alarm kritis</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_ae">
+    <MultiLanguageText Lang="en-US">Sirine</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_54q">
+    <MultiLanguageText Lang="en-US">Lampu jalan</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3WF">
+    <MultiLanguageText Lang="en-US">Lampu fault</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_33q">
+    <MultiLanguageText Lang="en-US">Bit 0 = A01 dan A17.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4zL">
+    <MultiLanguageText Lang="en-US">Word alarm untuk HMI</MultiLanguageText>
+  </Comment>
+</root>

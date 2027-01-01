@@ -1,0 +1,38 @@
+﻿{
+    S7_Optimized := "TRUE";
+    S7_Language := "LAD";
+}
+ORGANIZATION_BLOCK "Startup"
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_3fU"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            Move{
+                Card := 1; 
+                DisableENO := TRUE
+            }(
+                IN := 0, 
+                OUT1 => "DB_Station".State
+            )
+        END_RUNG
+
+    END_NETWORK
+
+    {
+      S7_Language := "LAD";
+      S7_NetworkTitle := "MLC_42V"
+    }
+    NETWORK
+        RUNG wire#powerrail
+            R_Coil( "DB_Station".AutoRunA )
+        END_RUNG
+        RUNG wire#powerrail
+            R_Coil( "DB_Station".AutoRunB )
+        END_RUNG
+
+    END_NETWORK
+
+END_ORGANIZATION_BLOCK

@@ -1,0 +1,26 @@
+﻿<root>
+  <Comment Id="MLC_36N">
+    <MultiLanguageText Lang="en-US">Kontrol tekanan (PID)</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3sA">
+    <MultiLanguageText Lang="en-US">Batas setpoint tekanan</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3K5">
+    <MultiLanguageText Lang="en-US">Minta automatic</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_43p">
+    <MultiLanguageText Lang="en-US">Minta inactive</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Jv">
+    <MultiLanguageText Lang="en-US">Isi mode</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_nv">
+    <MultiLanguageText Lang="en-US">Pulsa aktivasi</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_x9">
+    <MultiLanguageText Lang="en-US">PID tekanan</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3pp">
+    <MultiLanguageText Lang="en-US">Kecepatan ke pompa</MultiLanguageText>
+  </Comment>
+</root>

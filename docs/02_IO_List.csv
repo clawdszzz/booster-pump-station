@@ -1,0 +1,22 @@
+type,db_io_tag,data_type,hw_address,device,description,signal,note
+DI,EStopOk,Bool,%I0.0,ES-101,Rangkaian E-stop sehat,24 VDC,"NC, 1 = sehat"
+DI,LocalStop,Bool,%I0.1,PB-101,Tombol stop panel,24 VDC,"NC, 1 = tidak ditekan"
+DI,LocalStart,Bool,%I0.2,PB-102,Tombol start panel,24 VDC,"NO, 1 = ditekan"
+DI,BreakerOkA,Bool,%I0.3,Q-101A,Kontak bantu MCCB VFD-101A,24 VDC,"NO, 1 = tertutup"
+DI,BreakerOkB,Bool,%I0.4,Q-101B,Kontak bantu MCCB VFD-101B,24 VDC,"NO, 1 = tertutup"
+AI,PT101_Raw,Int,%IW10,PT-101,Tekanan header,4-20 mA,0-27648 = 0-10 bar
+AI,LT101_Raw,Int,%IW12,LT-101,Level tangki suplai,4-20 mA,0-27648 = 0-3 m
+AI,FT101_Raw,Int,%IW14,FT-101,Flow ke pemakai,4-20 mA,0-27648 = 0-40 m3/h
+PN in,ZSW1_A,Word,%IW256,VFD-101A,Status word 1,PROFINET telegram 1,Bit 2 = jalan; bit 3 = fault
+PN in,NIST_A,Int,%IW258,VFD-101A,Kecepatan aktual,PROFINET telegram 1,16384 = 100%
+PN in,ZSW1_B,Word,%IW264,VFD-101B,Status word 1,PROFINET telegram 1,Bit 2 = jalan; bit 3 = fault
+PN in,NIST_B,Int,%IW266,VFD-101B,Kecepatan aktual,PROFINET telegram 1,16384 = 100%
+DIAG,VfdCommOkA,Bool,-,VFD-101A,Komunikasi PROFINET sehat,Diagnosa CPU,Tanpa alamat I/O. Keputusan U1
+DIAG,VfdCommOkB,Bool,-,VFD-101B,Komunikasi PROFINET sehat,Diagnosa CPU,Tanpa alamat I/O. Keputusan U1
+PN out,STW1_A,Word,%QW256,VFD-101A,Control word 1,PROFINET telegram 1,16#047E / 16#047F / 16#04FE
+PN out,NSOLL_A,Int,%QW258,VFD-101A,Setpoint kecepatan,PROFINET telegram 1,16384 = 100%
+PN out,STW1_B,Word,%QW264,VFD-101B,Control word 1,PROFINET telegram 1,16#047E / 16#047F / 16#04FE
+PN out,NSOLL_B,Int,%QW266,VFD-101B,Setpoint kecepatan,PROFINET telegram 1,16384 = 100%
+DO,LampRun,Bool,%Q0.0,H-101,Lampu jalan panel,24 VDC,Menyala jika minimal satu pompa jalan
+DO,LampFault,Bool,%Q0.1,H-102,Lampu fault panel,24 VDC,Menyala jika ada alarm kritis atau tinggi
+DO,Horn,Bool,%Q0.2,H-103,Sirine alarm kritis,24 VDC,Mati saat acknowledge

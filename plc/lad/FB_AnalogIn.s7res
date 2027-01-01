@@ -1,0 +1,53 @@
+﻿<root>
+  <Comment Id="MLC_3NR">
+    <MultiLanguageText Lang="en-US">Sinyal analog: scaling, sinyal rusak, dan batas</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4iq">
+    <MultiLanguageText Lang="en-US">Dihitung sekali untuk network 2 dan 3, supaya keduanya selalu sepakat.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4Cd">
+    <MultiLanguageText Lang="en-US">Nilai mentah di dalam rentang</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_56n">
+    <MultiLanguageText Lang="en-US">Delay menyaring gangguan sesaat. Batas 3,6 mA dan 22,81 mA, FDS bagian 10.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3WS">
+    <MultiLanguageText Lang="en-US">Sinyal rusak</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_53e">
+    <MultiLanguageText Lang="en-US">Saat sinyal tidak valid kotak tidak jalan, jadi nilai terakhir bertahan.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Dx">
+    <MultiLanguageText Lang="en-US">Scaling dan tahan nilai valid</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_Sk">
+    <MultiLanguageText Lang="en-US">Batas muncul dan batas hilang dibuat berbeda supaya alarm tidak berkedip.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_5AG">
+    <MultiLanguageText Lang="en-US">Titik hilang</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_37t">
+    <MultiLanguageText Lang="en-US">Muncul di batas HH, hilang di bawah batas dikurangi histeresis. Reset dominan.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3AT">
+    <MultiLanguageText Lang="en-US">Batas HH</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3ze">
+    <MultiLanguageText Lang="en-US">Pola sama dengan network 5, memakai batas H.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Fq">
+    <MultiLanguageText Lang="en-US">Batas H</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_uh">
+    <MultiLanguageText Lang="en-US">Arah terbalik: muncul saat nilai turun, hilang di atas batas ditambah histeresis.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Dr">
+    <MultiLanguageText Lang="en-US">Batas L</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Sb">
+    <MultiLanguageText Lang="en-US">Titik hilang terpisah karena level LL baru hilang di atas batas reset (LevelReset), jauh dari batas LL.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3mg">
+    <MultiLanguageText Lang="en-US">Batas LL</MultiLanguageText>
+  </Comment>
+</root>

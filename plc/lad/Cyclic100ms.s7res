@@ -1,0 +1,8 @@
+﻿<root>
+  <Comment Id="MLC_4Et">
+    <MultiLanguageText Lang="en-US">Kontrol tekanan</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4Ya">
+    <MultiLanguageText Lang="en-US">Model plant (hanya simulasi)</MultiLanguageText>
+  </Comment>
+</root>

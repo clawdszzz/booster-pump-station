@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" font-family="Segoe UI, Arial, sans-serif">
+<title>Diagram proses Booster Pump Station</title>
+<rect width="860" height="410" fill="#ffffff"/>
+<path d="M28,150 H92" fill="none" stroke="#257de0" stroke-width="5" stroke-linejoin="round"/>
+<path d="M90,141 l16,9 l-16,9 z" fill="#257de0"/>
+<path d="M206,220 H256" fill="none" stroke="#257de0" stroke-width="5" stroke-linejoin="round"/>
+<path d="M256,140 V300" fill="none" stroke="#257de0" stroke-width="5" stroke-linejoin="round"/>
+<path d="M253.5,140 H526.5" fill="none" stroke="#257de0" stroke-width="5" stroke-linejoin="round"/>
+<path d="M253.5,300 H526.5" fill="none" stroke="#257de0" stroke-width="5" stroke-linejoin="round"/>
+<path d="M524,140 V300" fill="none" stroke="#257de0" stroke-width="5" stroke-linejoin="round"/>
+<path d="M524,220 H812" fill="none" stroke="#257de0" stroke-width="5" stroke-linejoin="round"/>
+<path d="M810,211 l16,9 l-16,9 z" fill="#257de0"/>
+<path d="M590,220 V276" fill="none" stroke="#257de0" stroke-width="5" stroke-linejoin="round"/>
+<rect x="110" y="190" width="96" height="112" fill="#cfe3fa"/><rect x="110" y="126" width="96" height="176" rx="4" fill="none" stroke="#1f1f1f" stroke-width="2"/><path d="M110,190 H206" stroke="#257de0" stroke-width="2"/>
+<text x="158" y="326" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="600">TK-101</text>
+<text x="158" y="343" font-size="13" text-anchor="middle" fill="#666666">Tangki suplai</text>
+<text x="28" y="134" font-size="14" text-anchor="start" fill="#1f1f1f">Suplai</text>
+<path d="M158,83 V126" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="158" cy="60" r="23" fill="#fff" stroke="#1f1f1f" stroke-width="2"/>
+<text x="158" y="59" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="600">LT</text>
+<text x="158" y="74" font-size="12" text-anchor="middle" fill="#1f1f1f">101</text>
+<path d="M350,140 V60" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="350" cy="140" r="26" fill="#fff" stroke="#1f1f1f" stroke-width="2"/><path d="M337,118 L376,140 L337,162" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/>
+<rect x="298" y="43" width="104" height="34" rx="4" fill="#fff" stroke="#1f1f1f" stroke-width="2"/>
+<text x="350" y="65" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="600">VFD-101A</text>
+<text x="386" y="126" font-size="14" text-anchor="start" fill="#1f1f1f" font-weight="600">P-101A</text>
+<rect x="451" y="126" width="26" height="28" fill="#fff"/><path d="M452,128 L474,140 L452,152 z" fill="#fff" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/><path d="M476,127 V153" stroke="#1f1f1f" stroke-width="3"/>
+<path d="M350,300 V380" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="350" cy="300" r="26" fill="#fff" stroke="#1f1f1f" stroke-width="2"/><path d="M337,278 L376,300 L337,322" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/>
+<rect x="298" y="363" width="104" height="34" rx="4" fill="#fff" stroke="#1f1f1f" stroke-width="2"/>
+<text x="350" y="385" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="600">VFD-101B</text>
+<text x="386" y="286" font-size="14" text-anchor="start" fill="#1f1f1f" font-weight="600">P-101B</text>
+<rect x="451" y="286" width="26" height="28" fill="#fff"/><path d="M452,288 L474,300 L452,312 z" fill="#fff" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/><path d="M476,287 V313" stroke="#1f1f1f" stroke-width="3"/>
+<rect x="564" y="276" width="52" height="72" rx="24" fill="#fff" stroke="#1f1f1f" stroke-width="2"/>
+<text x="626" y="308" font-size="14" text-anchor="start" fill="#1f1f1f" font-weight="600">V-101</text>
+<text x="626" y="325" font-size="13" text-anchor="start" fill="#666666">Bejana tekan</text>
+<path d="M660,163 V220" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="660" cy="140" r="23" fill="#fff" stroke="#1f1f1f" stroke-width="2"/>
+<text x="660" y="139" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="600">PT</text>
+<text x="660" y="154" font-size="12" text-anchor="middle" fill="#1f1f1f">101</text>
+<path d="M738,163 V220" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="738" cy="140" r="23" fill="#fff" stroke="#1f1f1f" stroke-width="2"/>
+<text x="738" y="139" font-size="14" text-anchor="middle" fill="#1f1f1f" font-weight="600">FT</text>
+<text x="738" y="154" font-size="12" text-anchor="middle" fill="#1f1f1f">101</text>
+<text x="832" y="250" font-size="14" text-anchor="end" fill="#1f1f1f" font-weight="600">Pemakai</text>
+<text x="832" y="267" font-size="13" text-anchor="end" fill="#666666">0-20 m³/h</text>
+<rect x="553" y="370" width="26" height="28" fill="#fff"/><path d="M554,372 L576,384 L554,396 z" fill="#fff" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/><path d="M578,371 V397" stroke="#1f1f1f" stroke-width="3"/>
+<text x="588" y="389" font-size="13" text-anchor="start" fill="#666666">check valve</text>
+<path d="M690,384 H722" fill="none" stroke="#666666" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="730" y="389" font-size="13" text-anchor="start" fill="#666666">sinyal / daya listrik</text>
+</svg>

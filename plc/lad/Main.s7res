@@ -1,0 +1,32 @@
+﻿<root>
+  <Comment Id="MLC_m3">
+    <MultiLanguageText Lang="en-US">Harus pertama. Semua blok lain membaca salinannya di DB_Cmd.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3g3">
+    <MultiLanguageText Lang="en-US">Perintah HMI</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3Qv">
+    <MultiLanguageText Lang="en-US">Dipanggil sebelum blok pompa supaya interlock memakai nilai siklus ini.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_y9">
+    <MultiLanguageText Lang="en-US">PT-101 tekanan header</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_3kN">
+    <MultiLanguageText Lang="en-US">Batas HH dan H tidak dipakai, jadi memakai nilai awal yang tidak pernah tercapai.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_36X">
+    <MultiLanguageText Lang="en-US">LT-101 level tangki</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_SJ">
+    <MultiLanguageText Lang="en-US">Flow hanya ditampilkan, tidak punya batas alarm.</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_596">
+    <MultiLanguageText Lang="en-US">FT-101 flow ke pemakai</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_4YV">
+    <MultiLanguageText Lang="en-US">Alarm</MultiLanguageText>
+  </Comment>
+  <Comment Id="MLC_pM">
+    <MultiLanguageText Lang="en-US">Stasiun</MultiLanguageText>
+  </Comment>
+</root>
